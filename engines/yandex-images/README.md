@@ -14,7 +14,7 @@ Add this repository in degoog's store settings: `https://github.com/sjclayton/de
 
 This engine does not need a browser. It defaults to `curl-fallback`, which tries Bun's `fetch` first and retries with curl on 403, 429, 502 and 503. Leave it alone unless you have a reason to change it. Leave the timeout empty to use the ten second default. Raise it to `20000` if you see timeouts. Plain `curl` also works if `curl-fallback` gives you trouble.
 
-## Safe search
+## Safe Search
 
 `off` sends Yandex the adult flag and serves unblurred thumbnails. `moderate` keeps Yandex's defaults. `strict` uses Yandex family mode. For images, the safe-search setting a visitor picks in degoog wins over the engine default: if a visitor asks for `off`, the engine sends the adult flag even when its own setting says `moderate`.
 

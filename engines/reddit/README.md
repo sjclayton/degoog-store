@@ -20,10 +20,10 @@ Add this repository in degoog's store settings: `https://github.com/sjclayton/de
 
 Use Camoufox with this engine. Reddit blocks most server IPs and plain HTTP clients; a real Firefox session gets through far more often.
 
-| Setting            | Value                                                   | Why                                                      |
-| ------------------ | ------------------------------------------------------- | -------------------------------------------------------- |
-| Outgoing transport | Camoufox                                                | Reddit blocks most server IPs and plain HTTP clients.    |
-| Timeout            | `45000` ms                                              | Each page load fetches the earlier pages first.          |
+| Setting            | Value                                             | Why                                                      |
+| ------------------ | ------------------------------------------------- | -------------------------------------------------------- |
+| Outgoing transport | Camoufox                                          | Reddit blocks most server IPs and plain HTTP clients.    |
+| Timeout            | `45000` ms                                        | Each page load fetches the earlier pages first.          |
 | Cookies            | `Cookie` header from any signed-in Reddit session | Reddit only serves old.reddit.com to logged-in accounts. |
 
 Settings for the Camoufox transport itself:
@@ -41,13 +41,13 @@ If the Camoufox service runs on the same machine as degoog, use `http://127.0.0.
 
 The stock ten second timeout cuts off later pages; `45000` leaves room.
 
-## Safe search
+## Safe Search
 
 Reddit only has on/off safe-search. `off` includes NSFW posts and sends the `over18` cookie. `moderate` and `strict` hide NSFW posts and communities, which is what Reddit does by default.
 
 ## Cookies
 
-Cookies are required, and any signed-in Reddit cookie works. The steps are the same in any modern browser (Chrome, Edge, Firefox, Safari, and others); only the menu labels differ slightly:
+Cookies are required, and any signed-in Reddit session works. The steps are the same in any modern browser (Chrome, Edge, Firefox, Safari, and others); only the menu labels differ slightly:
 
 1. Open reddit.com in your browser and sign in.
 2. Open the browser's developer tools (usually `F12`, or "Inspect" from the right-click menu).

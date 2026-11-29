@@ -88,8 +88,8 @@ transport, as it cannot submit the challenge.
 The steps are the same in any modern browser (Chrome, Edge, Firefox, Safari,
 and others); only the menu labels differ slightly:
 
-1. Open yandex.com, mojeek.com or reddit.com in your browser, and sign in only
-   for Reddit.
+1. Open yandex.com, mojeek.com or reddit.com in your browser (only Reddit requires
+   signed-in).
 2. Open the browser's developer tools (usually `F12`, or "Inspect" from the
    right-click menu).
 3. Switch to the Network tab and reload the page.
@@ -99,14 +99,14 @@ and others); only the menu labels differ slightly:
    whole value.
 6. Paste the value into the engine's Cookies field and save.
 
-For Reddit, any signed-in cookie works. `reddit_session` is the cookie that
+For Reddit, any signed-in session works. `reddit_session` is the cookie that
 carries the login; `token_v2` and the rest are optional but fine to include. Some
 browsers group request headers under a "Request Headers" heading.
 
 The header is stored in `plugin-settings.json` on the degoog host in plain
 text, and Camoufox passes it to the browser context. Treat it like a password.
 
-## Safe search
+## Safe Search
 
 Safe-search is a per-engine choice. `off` removes filtering for Yandex, sends
 the adult flag to the Yandex media engines, includes NSFW on Reddit and sends

@@ -35,7 +35,7 @@ If the Camoufox service runs on the same machine as degoog, use `http://127.0.0.
 
 The timeout matters. A normal query can try the modern page twice with a 1.5 second pause between captcha retries, and a `site:` query makes further attempts. That can run past ten seconds even when everything works; the stock ten second timeout cuts it off, so `45000` leaves room.
 
-## Safe search
+## Safe Search
 
 Safe-search is a per-engine choice. `off` sends Yandex the `adult` flag, so unfiltered results come back unblurred. `moderate` keeps Yandex's default blur on NSFW results. `strict` turns on family mode.
 

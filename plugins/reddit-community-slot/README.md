@@ -12,9 +12,9 @@ When the Reddit engine is installed, the plugin uses the counts that engine atta
 
 `Source` chooses where candidates come from. `Results` (the default) uses community links in the results. `Direct` ignores the results and passes the whole query to Reddit's community search, which matches community names and descriptions. The lookup includes NSFW communities so relevant matches are not hidden by Reddit; the plugin then applies the safe-search rules below. `Direct` needs a Reddit cookie to be set. The number of lookups is capped by `Max communities count`, so `Members` ranks the communities that come back first in Reddit's relevance search.
 
-## Safe search and NSFW
+## Safe Search
 
-Communities Reddit marks NSFW are hidden when safe search is `moderate` or `strict`, and shown when it is `off`. Web searches in degoog use the engine's setting, so when the Reddit engine is installed its saved `Safe Search` setting controls this. The plugin's own `Safe search` setting applies only when the Reddit engine is not installed.
+Communities Reddit marks NSFW are hidden when safe-search is `moderate` or `strict`, and shown when it is `off`. Web searches in degoog use the engine's setting, so when the Reddit engine is installed its saved `Safe Search` setting controls this. The plugin's own `Safe Search` setting applies only when the Reddit engine is not installed.
 
 ## Install
 

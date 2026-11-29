@@ -211,7 +211,7 @@ export const slot = {
       options: ['off', 'moderate', 'strict'],
       default: 'moderate',
       description:
-        'Used only when the Reddit engine is not installed. With the engine installed, its Safe Search setting controls whether NSFW communities are shown.',
+        'Used only when the Reddit engine is not installed. With the engine installed, its safe-search setting controls whether NSFW communities are shown.',
     },
   ],
 
