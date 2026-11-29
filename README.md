@@ -89,7 +89,7 @@ The steps are the same in any modern browser (Chrome, Edge, Firefox, Safari,
 and others); only the menu labels differ slightly:
 
 1. Open yandex.com, mojeek.com or reddit.com in your browser (only Reddit requires
-   signed-in).
+   being signed-in).
 2. Open the browser's developer tools (usually `F12`, or "Inspect" from the
    right-click menu).
 3. Switch to the Network tab and reload the page.
