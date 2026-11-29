@@ -30,11 +30,7 @@ Each extension has its own README with its settings, transport, cookies, privacy
 
 ## Transports
 
-The short version: web engines on Camoufox with a 45 second timeout and cookies
-(required for Reddit, recommended for Yandex); the media engines and Mojeek on
-curl-fallback with cookies.
-
-### Camoufox for web search
+### Camoufox for the Yandex and Reddit web engines
 
 Yandex and Reddit guard their web results hardest. A real Firefox session gets
 through more often than curl, so both web engines do best behind
