@@ -1,6 +1,6 @@
 # Shortlist
 
-Shortlist is a "visit later" list for degoog search results. Hover a result and click the pin button in its URL row, beside degoog's result menu. The button shows a pushpin icon with an **Add to Shortlist** tooltip; once a result is on the list the icon stays coloured. The link is kept in a panel in the results sidebar until you open it, remove it, or clear the list.
+Shortlist is a "visit later" list for degoog search results. Hover a result and click the pin button in its URL row, beside degoog's result menu. The button shows a pushpin icon with an **Add to Shortlist** tooltip; once a result is on the list the icon stays coloured and the tooltip becomes **Remove from Shortlist**, so clicking it again unpins the result. The link is kept in a panel in the results sidebar until you open it, remove it, or clear the list.
 
 Each query has its own list, so you can mark results while searching, come back to the same query later, and pick up where you left off.
 

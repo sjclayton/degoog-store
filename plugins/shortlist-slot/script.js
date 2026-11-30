@@ -206,6 +206,19 @@ const removeEntry = url => {
   renderPanel(true);
 };
 
+const toggleEntry = row => {
+  const entry = extractEntry(row);
+  const query = currentQuery();
+  if (!entry || !query) return;
+  const store = getStore();
+  const list = Array.isArray(store[query]) ? store[query] : [];
+  if (list.some(item => item && urlMatches(item.url, entry.url))) {
+    removeEntry(entry.url);
+    return;
+  }
+  addEntry(row);
+};
+
 const clearAll = () => {
   const query = currentQuery();
   if (!query) return;
@@ -361,9 +374,8 @@ const wireRows = () => {
     button.addEventListener('click', event => {
       event.preventDefault();
       event.stopPropagation();
-      addEntry(row);
-      button.classList.add('is-added');
-      button.setAttribute('data-tooltip', 'In Shortlist');
+      toggleEntry(row);
+      syncButtons();
     });
     const urlRow = row.querySelector('.result-url-row');
     const actions = urlRow?.querySelector('.result-actions');
@@ -387,7 +399,9 @@ const syncButtons = () => {
     const url = row?.dataset.resultUrl || row?.querySelector('.result-title')?.getAttribute('href') || '';
     const added = !!url && urls.has(normalizeUrl(url));
     button.classList.toggle('is-added', added);
-    button.setAttribute('data-tooltip', added ? 'In Shortlist' : 'Add to Shortlist');
+    const label = added ? 'Remove from Shortlist' : 'Add to Shortlist';
+    button.setAttribute('data-tooltip', label);
+    button.setAttribute('aria-label', label);
   });
 };
 
