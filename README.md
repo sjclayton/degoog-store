@@ -1,7 +1,5 @@
 # sjclayton's degoog extensions
 
-Four Yandex engines, a Reddit engine, a Reddit Communities slot plugin and a Mojeek engine for degoog.
-
 The Yandex engines exist because Yandex answers searches that other engines refuse.
 Google, Bing, DuckDuckGo and Brave drop many NSFW or niche queries and return an empty page.
 Yandex returns images, videos or pages for the same words. Treat these engines as a second opinion,
@@ -13,11 +11,12 @@ not a replacement for your main engines.
 | ------------------------------------------------------------- | ------ | ------- | ----------- | -------------------------------------------------------------- |
 | [Mojeek](engines/mojeek/README.md)                            | Engine | 1.0.2   | web         | Mojeek web search with automatic ALTCHA solving.               |
 | [Reddit](engines/reddit/README.md)                            | Engine | 1.3.1   | web         | Reddit post and community search through old.reddit.com.       |
+| [Reddit Communities](plugins/reddit-community-slot/README.md) | Plugin | 1.2.4   | —           | Community cards above results, sorted by members or relevance. |
+| [Shortlist](plugins/shortlist-slot/README.md)                 | Plugin | 1.0.0   | —           | Per-query list of marked (visit later) results in the sidebar. |
 | [Yandex](engines/yandex/README.md)                            | Engine | 1.5.5   | web         | Web search on yandex.com, including `site:` queries.           |
 | [Yandex Images](engines/yandex-images/README.md)              | Engine | 1.2.5   | images      | Image search with size, type and layout filters.               |
 | [Yandex Videos](engines/yandex-videos/README.md)              | Engine | 1.2.5   | videos      | Video search through Yandex's JSON endpoint.                   |
 | [Yandex Visual Search](engines/yandex-visual/README.md)       | Engine | 1.2.6   | images      | Reverse image search for matching pages and images.            |
-| [Reddit Communities](plugins/reddit-community-slot/README.md) | Plugin | 1.2.4   | —           | Community cards above results, sorted by members or relevance. |
 
 Each extension has its own README with its settings, transport, cookies, privacy notes and troubleshooting.
 
@@ -126,6 +125,7 @@ trade is not acceptable.
 The Reddit engine sends the query text and your Reddit cookies to Reddit, the
 slot plugin sends `about.json` requests with its own cookie when it needs counts
 for community links without them, and Mojeek also receives the ALTCHA solution.
+Shortlist keeps its entries in the browser only and makes no network requests.
 Each extension's README has full notes.
 
 ## Troubleshooting

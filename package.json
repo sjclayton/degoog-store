@@ -11,6 +11,13 @@
       "description": "Shows Reddit communities from search results with member count, age and description, sorted by member count or relevance. Uses counts from sjclayton's Reddit engine when available, or works standalone when a Reddit cookie is set in its settings.",
       "version": "1.2.4",
       "type": "slot"
+    },
+    {
+      "path": "plugins/shortlist-slot",
+      "name": "Shortlist",
+      "description": "Adds a hover button to mark results you want to visit later and adds them to a per-query list in the sidebar. Entries open with degoog's configured link behaviour and can be removed automatically once visited.",
+      "version": "1.0.0",
+      "type": "slot"
     }
   ],
   "themes": [],
