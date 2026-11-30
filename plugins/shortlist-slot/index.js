@@ -3,6 +3,7 @@ const DEFAULTS = {
   autoRemove: 'true',
   persistence: 'true',
   pin: 'false',
+  panelPosition: 'top',
 };
 
 const _asBool = value => value === true || value === 'true' || value === 'on' || value === '1';
@@ -20,6 +21,7 @@ export const routes = [
           autoRemove: _asBool(currentSettings.autoRemove),
           persistence: _asBool(currentSettings.persistence),
           pin: _asBool(currentSettings.pin),
+          panelPosition: currentSettings.panelPosition === 'bottom' ? 'bottom' : 'top',
         }),
         { headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' } },
       );
@@ -68,6 +70,16 @@ export const slot = {
       default: 'false',
       description:
         'Keep the Shortlist panel in view while the rest of the sidebar scrolls. When degoog\'s "Pin the results sidebar while scrolling" setting is on, the whole sidebar is pinned already and this setting has no extra effect.',
+    },
+    {
+      key: 'panelPosition',
+      label: 'Panel position',
+      type: 'select',
+      options: ['top', 'bottom'],
+      optionLabels: ['Top', 'Bottom'],
+      default: 'top',
+      description:
+        'Top puts the Shortlist panel above the engine stats and suggested searches. Bottom puts it below them.',
     },
     {
       key: 'clearAllSaved',

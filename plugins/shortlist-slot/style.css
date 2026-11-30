@@ -1,43 +1,50 @@
-.shortlist-row {
-  position: relative;
-}
-
 .shortlist-add {
-  position: absolute;
-  top: 0.5rem;
-  right: 0.5rem;
-  z-index: 2;
+  --shortlist-accent: var(--accent, #4a9d6b);
   display: inline-flex;
   align-items: center;
-  gap: 0.25rem;
-  padding: 0.25rem 0.5rem;
-  border: 1px solid var(--border-color, rgba(127, 127, 127, 0.4));
-  border-radius: 6px;
-  background: var(--bg-hover);
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 1.75rem;
+  height: 1.75rem;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  background: transparent;
   color: var(--text-secondary);
-  font-size: 0.75rem;
-  line-height: 1.2;
+  font-size: 0.875rem;
+  line-height: 1;
   cursor: pointer;
   opacity: 0;
   transition:
     opacity 0.12s ease,
-    background 0.12s ease;
+    background 0.12s ease,
+    border-color 0.12s ease,
+    color 0.12s ease,
+    transform 0.12s ease;
 }
 
 .shortlist-row:hover .shortlist-add,
-.shortlist-row:focus-within .shortlist-add {
+.shortlist-row:focus-within .shortlist-add,
+.shortlist-add:focus-visible {
   opacity: 1;
 }
 
 .shortlist-add:hover {
-  background: var(--bg-light);
-  color: var(--text-primary);
+  background: var(--bg-hover);
+  border-color: color-mix(in srgb, var(--shortlist-accent) 35%, transparent);
+  color: var(--shortlist-accent);
+  transform: translateY(-1px);
 }
 
-.shortlist-add-plus {
-  font-size: 1rem;
-  font-weight: 600;
-  line-height: 1;
+.shortlist-add.is-added {
+  opacity: 1;
+  color: var(--shortlist-accent);
+  background: color-mix(in srgb, var(--shortlist-accent) 14%, var(--bg-hover));
+  border-color: color-mix(in srgb, var(--shortlist-accent) 30%, transparent);
+}
+
+.shortlist-add.is-added:hover {
+  transform: none;
 }
 
 .shortlist-panel.shortlist-pin {
@@ -184,10 +191,4 @@
 .shortlist-clear:hover {
   background: var(--bg-hover);
   color: var(--text-primary);
-}
-
-@media (max-width: 767px) {
-  .shortlist-add-text {
-    display: none;
-  }
 }

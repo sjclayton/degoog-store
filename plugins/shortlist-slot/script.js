@@ -1,7 +1,13 @@
 const STORAGE_KEY = 'shortlist:v1';
 const SETTINGS_KEY = 'shortlist:settings';
 const PANEL_SELECTOR = '.shortlist-panel';
-const DEFAULTS = { display: 'compact', autoRemove: true, persistence: true, pin: false };
+const DEFAULTS = {
+  display: 'compact',
+  autoRemove: true,
+  persistence: true,
+  pin: false,
+  panelPosition: 'top',
+};
 
 const ESCAPE_RE = /[&<>"']/g;
 const ESCAPES = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
@@ -13,6 +19,8 @@ let memoryStore = null;
 let cachedNewTab = false;
 let observedList = null;
 let observer = null;
+let observedSidebar = null;
+let sidebarObserver = null;
 let lastSignature = '';
 let lastQuery = '';
 
@@ -26,6 +34,7 @@ const readSettingsCache = () => {
         autoRemove: asBool(parsed.autoRemove ?? true),
         persistence: asBool(parsed.persistence ?? true),
         pin: asBool(parsed.pin ?? false),
+        panelPosition: parsed.panelPosition === 'bottom' ? 'bottom' : 'top',
       };
     }
   } catch {}
@@ -60,6 +69,7 @@ const loadSettings = async () => {
         autoRemove: asBool(data.autoRemove ?? true),
         persistence: asBool(data.persistence ?? true),
         pin: asBool(data.pin ?? false),
+        panelPosition: data.panelPosition === 'bottom' ? 'bottom' : 'top',
       };
       saveSettingsCache();
       renderPanel(true);
@@ -272,6 +282,13 @@ const updatePin = panel => {
   panel.classList.toggle('shortlist-pin', settings.pin && !sidebarPinned());
 };
 
+const placePanel = (host, panel) => {
+  const top = settings.panelPosition === 'top';
+  panel.setAttribute('data-slot-order', top ? '-1' : '9999');
+  const target = top ? host.firstElementChild : null;
+  if (target !== panel) host.insertBefore(panel, target);
+};
+
 const renderPanel = (force = false) => {
   const host = document.getElementById('results-sidebar');
   if (!host) return;
@@ -282,6 +299,7 @@ const renderPanel = (force = false) => {
     query,
     settings.display,
     settings.pin ? 'pin' : 'no-pin',
+    settings.panelPosition,
     sidebarPinned() ? 'global-pin' : 'no-global-pin',
     useNewTab() ? 'new' : 'same',
     entries.map(entry => `${entry?.url || ''}:${entry?.visitedAt || ''}`).join('|'),
@@ -316,8 +334,8 @@ const renderPanel = (force = false) => {
       toggle.setAttribute('aria-expanded', String(isOpen));
     });
     panel.querySelector('.shortlist-clear').addEventListener('click', clearAll);
-    host.appendChild(panel);
   }
+  placePanel(host, panel);
   updatePin(panel);
 
   const listEl = panel.querySelector('.shortlist-list');
@@ -338,16 +356,38 @@ const wireRows = () => {
     button.type = 'button';
     button.className = 'shortlist-add';
     button.setAttribute('aria-label', 'Add to Shortlist');
-    button.title = 'Add to Shortlist';
-    button.innerHTML =
-      '<span class="shortlist-add-plus" aria-hidden="true">+</span>' +
-      '<span class="shortlist-add-text">Add to Shortlist</span>';
+    button.setAttribute('data-tooltip', 'Add to Shortlist');
+    button.innerHTML = '<i class="fa-solid fa-thumbtack" aria-hidden="true"></i>';
     button.addEventListener('click', event => {
       event.preventDefault();
       event.stopPropagation();
       addEntry(row);
+      button.classList.add('is-added');
+      button.setAttribute('data-tooltip', 'In Shortlist');
     });
-    row.appendChild(button);
+    const urlRow = row.querySelector('.result-url-row');
+    const actions = urlRow?.querySelector('.result-actions');
+    if (urlRow && actions) urlRow.insertBefore(button, actions);
+    else if (urlRow) urlRow.appendChild(button);
+    else row.appendChild(button);
+  });
+};
+
+const syncButtons = () => {
+  const query = currentQuery();
+  const store = getStore();
+  const urls = new Set(
+    (Array.isArray(store[query]) ? store[query] : [])
+      .map(entry => entry?.url)
+      .filter(Boolean)
+      .map(normalizeUrl),
+  );
+  document.querySelectorAll('.shortlist-add').forEach(button => {
+    const row = button.closest('.result-item');
+    const url = row?.dataset.resultUrl || row?.querySelector('.result-title')?.getAttribute('href') || '';
+    const added = !!url && urls.has(normalizeUrl(url));
+    button.classList.toggle('is-added', added);
+    button.setAttribute('data-tooltip', added ? 'In Shortlist' : 'Add to Shortlist');
   });
 };
 
@@ -359,6 +399,20 @@ const observeList = () => {
   observer = new MutationObserver(() => wireRows());
   observer.observe(list, { childList: true, subtree: true });
   wireRows();
+};
+
+const observeSidebar = () => {
+  const sidebar = document.getElementById('results-sidebar');
+  if (!sidebar || sidebar === observedSidebar) return;
+  sidebarObserver?.disconnect();
+  observedSidebar = sidebar;
+  sidebarObserver = new MutationObserver(() => {
+    if (!sidebar.querySelector(PANEL_SELECTOR)) {
+      lastSignature = '';
+      renderPanel(true);
+    }
+  });
+  sidebarObserver.observe(sidebar, { childList: true });
 };
 
 const watchNavigation = () => {
@@ -403,13 +457,16 @@ const watchClicks = () => {
 
 const tick = () => {
   observeList();
+  observeSidebar();
   const query = currentQuery();
   if (query !== lastQuery) {
     lastQuery = query;
     renderPanel(true);
+    syncButtons();
     return;
   }
   renderPanel();
+  syncButtons();
   const host = document.getElementById('results-sidebar');
   updatePin(host?.querySelector(PANEL_SELECTOR));
 };
@@ -420,6 +477,7 @@ const init = () => {
   loadNewTabPref();
   watchNavigation();
   watchClicks();
+  observeSidebar();
   document.addEventListener('click', event => {
     const target = event.target;
     if (!(target instanceof Element)) return;
