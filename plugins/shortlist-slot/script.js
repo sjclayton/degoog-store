@@ -337,6 +337,7 @@ const renderPanel = (force = false) => {
       `<button type="button" class="sidebar-accordion-toggle degoog-accordion-toggle degoog-accordion-toggle--sidebar" aria-expanded="${open}">` +
       `<span>Shortlist</span><i class="fa-solid fa-chevron-down accordion-chevron" aria-hidden="true"></i>` +
       `</button>` +
+      `<div class="shortlist-panel-title results-slot-panel-title degoog-panel--slot-title">Shortlist</div>` +
       `<div class="sidebar-accordion-body degoog-accordion-body">` +
       `<div class="shortlist-list"></div>` +
       `<div class="shortlist-footer"><button type="button" class="shortlist-clear">Clear all</button></div>` +
