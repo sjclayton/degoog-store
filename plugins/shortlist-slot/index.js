@@ -42,6 +42,23 @@ export const routes = [
       );
     },
   },
+  {
+    method: 'get',
+    path: '/clear-all',
+    handler() {
+      const html =
+        '<!doctype html><html><head><meta charset="utf-8"><title>Clear Shortlist</title></head><body>' +
+        "<script>if (window.confirm('Clear every saved Shortlist? This cannot be undone.')) { localStorage.removeItem('shortlist:v1'); } window.location.replace('/settings/plugins');<\/script>" +
+        '</body></html>';
+      return new Response(html, {
+        headers: {
+          'Content-Type': 'text/html; charset=utf-8',
+          'Cache-Control': 'no-store',
+          'Content-Security-Policy': "default-src 'none'; script-src 'unsafe-inline'; base-uri 'none'",
+        },
+      });
+    },
+  },
 ];
 
 export const slot = {
@@ -84,7 +101,8 @@ export const slot = {
       key: 'clearAllSaved',
       label: 'Saved data',
       type: 'info',
-      description: `Shortlists are kept by the browser. <button type="button" class="shortlist-clear-all" data-shortlist-clear-all="1" onclick="if (window.confirm('Clear every saved Shortlist? This cannot be undone.')) { localStorage.removeItem('shortlist:v1'); this.textContent='Cleared'; setTimeout(() => { this.textContent='Clear all saved shortlists'; }, 2000); }">Clear all saved shortlists</button> erases the lists for every query, including queries you may no longer remember.`,
+      description:
+        'Shortlists are kept by the browser. <a class="shortlist-clear-all" data-shortlist-clear-all="1" target="_self" href="/api/plugin/shortlist-slot/clear-all">Clear all saved shortlists</a> erases the lists for every query, including queries you may no longer remember.',
     },
   ],
 

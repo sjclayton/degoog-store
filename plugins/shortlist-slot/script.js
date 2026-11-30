@@ -242,22 +242,6 @@ const clearAll = () => {
   renderPanel(true);
 };
 
-const clearAllSaved = () => {
-  if (!window.confirm('Clear every saved Shortlist? This cannot be undone.')) return;
-  try {
-    localStorage.removeItem(STORAGE_KEY);
-  } catch {}
-  memoryStore = {};
-  lastSignature = '';
-  renderPanel(true);
-  document.querySelectorAll('[data-shortlist-clear-all]').forEach(button => {
-    button.textContent = 'Cleared';
-    setTimeout(() => {
-      button.textContent = 'Clear all saved shortlists';
-    }, 2000);
-  });
-};
-
 const markVisited = href => {
   if (!settings.autoRemove || !href) return;
   const store = getStore();
@@ -354,8 +338,8 @@ const renderPanel = (force = false) => {
       `</div>`;
     const toggle = panel.querySelector('.sidebar-accordion-toggle');
     toggle.addEventListener('click', () => {
-      const isOpen = panel.classList.toggle('open');
-      toggle.setAttribute('aria-expanded', String(isOpen));
+      if (toggle.dataset.sidebarToggleWired !== 'true') panel.classList.toggle('open');
+      setTimeout(() => toggle.setAttribute('aria-expanded', String(panel.classList.contains('open'))), 0);
     });
     panel.querySelector('.shortlist-clear').addEventListener('click', clearAll);
   }
@@ -500,13 +484,6 @@ const init = () => {
   watchNavigation();
   watchClicks();
   observeSidebar();
-  document.addEventListener('click', event => {
-    const target = event.target;
-    if (!(target instanceof Element)) return;
-    if (!target.closest('[data-shortlist-clear-all]')) return;
-    event.preventDefault();
-    clearAllSaved();
-  });
   observeList();
   renderPanel(true);
   lastQuery = currentQuery();
