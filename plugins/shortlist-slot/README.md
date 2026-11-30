@@ -1,6 +1,6 @@
 # Shortlist
 
-Shortlist is a "visit later" list for degoog search results. Hover a result and click the pin button in its URL row, beside degoog's result menu. The button shows a pushpin icon with an **Add to Shortlist** tooltip; once a result is on the list the icon stays coloured and the tooltip becomes **Remove from Shortlist**, so clicking it again unpins the result. The link is kept in a panel in the results sidebar until you open it, remove it, or clear the list.
+Shortlist is a "visit later" list for degoog search results. Hover a result and a pin button shows up beside the results URL; once a result is on the list the icon stays highlighted clicking it again unpins the result. The link is kept in a panel in the results sidebar until you open it, remove it, or clear the list.
 
 Each query has its own list, so you can mark results while searching, come back to the same query later, and pick up where you left off.
 
@@ -12,13 +12,13 @@ Each query has its own list, so you can mark results while searching, come back 
 - Takes an entry off the list once you have visited its URL, when **Remove entries once visited** is on.
 - Follows degoog's configured behaviour for the results sidebar when the page scrolls.
 
-The panel is a normal sidebar accordion: collapsed by default on narrow screens and open on desktop. It appears only when the current query has entries. Use the remove button beside an individual entry to remove only that one, or **Clear this list** to empty the current query's list. The gear menu in the panel offers **Clear all saved shortlists**, which erases the list for every query stored after confirmation. Lists for old queries stay in the browser unless you use that option, so you can clear them from time to time or if you no longer need them.
+The panel is a normal sidebar accordion: collapsed by default on narrow screens and open on desktop. It appears only when the current query has entries. Use the remove button beside an individual entry to remove only that one, or **Clear this list** to empty the entire current query's list. The gear menu in the panel offers **Clear all saved shortlists**, which erases the list for every query stored after confirmation. Lists for old queries stay in the browser (localStorage) unless you use that option, so you can clear them from time to time or if you no longer need them.
 
 ## Settings
 
 - **Display mode** — `Compact` (default) shows each saved result's title and domain. `Full` also shows the description snippet and thumbnail (if available).
 - **Remove entries once visited** — on by default. Once the URL of a marked result is visited, the entry is taken off your visit-later list. This counts visits from anywhere, not just clicks in the shortlist: same-tab navigation, links opened from other results and new-tab links all count. Turn it off if you want results to stay on the list after you have opened them.
-- **Keep the list between sessions** — on by default. Lists are saved in this browser so they are still there after a restart. Turn it off to keep lists only until the page is closed.
+- **Keep the list between sessions** — on by default. Lists are saved and tracked by the browser so they are still there after a restart. Turn it off to keep lists only until the page is closed.
 - **Position** — `above-sidebar` (default) puts the Shortlist panel above the other panels in the sidebar; `below-sidebar` puts it below them.
 
 Changing the display mode takes effect the next time the panel is drawn.

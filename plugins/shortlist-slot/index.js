@@ -74,11 +74,11 @@ export const slot = {
     },
     {
       key: 'persistence',
-      label: 'Keep the list between sessions',
+      label: 'Keep lists between sessions',
       type: 'toggle',
       default: 'true',
       description:
-        "Save each query's visit-later list in this browser so it is still there after a restart. When off, the list lasts only until the page is closed.",
+        "Save each query's visit-later list in the browser so it is still there after a restart. When off, the lists lasts only until the page is closed.",
     },
   ],
 
