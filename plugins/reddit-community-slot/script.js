@@ -4,6 +4,43 @@ const ESCAPES = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&
 
 const escapeHtml = value => String(value ?? '').replace(ESCAPE_RE, ch => ESCAPES[ch]);
 
+let cachedNewTab = false;
+
+const applyLinkTargets = () => {
+  const newTab = useNewTab();
+  document.querySelectorAll('.rd-slot-card').forEach(card => {
+    card.setAttribute('target', newTab ? '_blank' : '_self');
+    if (newTab) card.setAttribute('rel', 'noopener');
+    else card.removeAttribute('rel');
+  });
+};
+
+const loadNewTabPref = () => {
+  try {
+    const request = indexedDB.open('degoog');
+    request.onsuccess = () => {
+      const db = request.result;
+      try {
+        const get = db.transaction('settings', 'readonly').objectStore('settings').get('open_in_new_tab');
+        get.onerror = () => db.close();
+        get.onsuccess = () => {
+          cachedNewTab = get.result === true;
+          db.close();
+          applyLinkTargets();
+        };
+      } catch {
+        db.close();
+      }
+    };
+  } catch {}
+};
+
+const useNewTab = () => {
+  const target = document.querySelector('#results-list .result-title')?.getAttribute('target');
+  if (target === '_blank' || target === '_self') return target === '_blank';
+  return cachedNewTab;
+};
+
 const bangQuery = () => {
   const fromUrl = new URLSearchParams(location.search).get('q') || '';
   const fromInput = document.getElementById('results-search-input')?.value || '';
@@ -28,6 +65,7 @@ const renderPanel = panel => {
     title +
     `<div class="results-slot-panel-body degoog-panel--slot-body degoog-panel--slot-body-padded">${panel.html}</div>`;
   host.appendChild(wrap);
+  applyLinkTargets();
 };
 
 const bridge = async query => {
@@ -54,6 +92,7 @@ let lastQuery = '';
 let busy = false;
 
 const tick = () => {
+  applyLinkTargets();
   if (busy) return;
   const query = bangQuery();
   if (!query) {
@@ -74,4 +113,5 @@ const tick = () => {
   }, 600);
 };
 
+loadNewTabPref();
 setInterval(tick, 700);

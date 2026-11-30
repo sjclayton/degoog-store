@@ -11,7 +11,7 @@ not a replacement for your main engines.
 | ------------------------------------------------------------- | ------ | ------- | ----------- | -------------------------------------------------------------- |
 | [Mojeek](engines/mojeek/README.md)                            | Engine | 1.0.2   | web         | Mojeek web search with automatic ALTCHA solving.               |
 | [Reddit](engines/reddit/README.md)                            | Engine | 1.3.1   | web         | Reddit post and community search through old.reddit.com.       |
-| [Reddit Communities](plugins/reddit-community-slot/README.md) | Plugin | 1.2.4   | —           | Community cards above results, sorted by members or relevance. |
+| [Reddit Communities](plugins/reddit-community-slot/README.md) | Plugin | 1.2.5   | —           | Community cards above results, sorted by members or relevance. |
 | [Shortlist](plugins/shortlist-slot/README.md)                 | Plugin | 1.2.2   | —           | Per-query list of marked (visit later) results in the sidebar. |
 | [Yandex](engines/yandex/README.md)                            | Engine | 1.5.5   | web         | Web search on yandex.com, including `site:` queries.           |
 | [Yandex Images](engines/yandex-images/README.md)              | Engine | 1.2.5   | images      | Image search with size, type and layout filters.               |
@@ -126,6 +126,7 @@ The Reddit engine sends the query text and your Reddit cookies to Reddit, the
 slot plugin sends `about.json` requests with its own cookie when it needs counts
 for community links without them, and Mojeek also receives the ALTCHA solution.
 Shortlist keeps its entries in the browser only and makes no network requests.
+
 Each extension's README has full notes.
 
 ## Troubleshooting
@@ -134,6 +135,7 @@ Each extension's README has full notes.
 
 The site blocked the IP or the session, not the engine. Add cookies, wait a
 little, switch the engine transport to Camoufox where supported, or lower the crawl rate.
+
 See the extension's README for the exact message and fix.
 
 ### Engine timeout

@@ -1,6 +1,6 @@
 # Reddit Communities
 
-A slot plugin that shows communities from Reddit results above the search results. Each card shows the community icon (or a generic Snoo icon), `r/name`, member count, age and description.
+A slot plugin that shows communities from Reddit results above the search results. Each card shows the community icon (or a generic Snoo icon), `r/subreddit` name, member count, age and description. Cards open with degoog's configured link opening behaviour.
 
 ## What it shows
 
