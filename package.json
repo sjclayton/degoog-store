@@ -16,7 +16,7 @@
       "path": "plugins/shortlist-slot",
       "name": "Shortlist",
       "description": "Adds a hover button to mark results you want to visit later and adds them to a per-query list in the sidebar. Entries open with degoog's configured link behaviour and can be removed automatically once visited.",
-      "version": "1.2.0",
+      "version": "1.2.1",
       "type": "slot"
     }
   ],

@@ -12,7 +12,7 @@ Each query has its own list, so you can mark results while searching, come back 
 - Takes an entry off the list once you have visited its URL, when **Remove entries once visited** is on.
 - Follows degoog's configured behaviour for the results sidebar when the page scrolls.
 
-The panel is a normal sidebar accordion: collapsed by default on narrow screens and open on desktop. It appears only when the current query has entries. Use the cross beside an entry to remove that one, or **Clear all** to empty the current query's list. The gear menu in the panel offers **Clear all saved shortlists**, which erases every query's list after confirmation. Lists for old queries stay in the browser until you use that option, so clear them if you no longer need them and want to avoid old lists piling up.
+The panel is a normal sidebar accordion: collapsed by default on narrow screens and open on desktop. It appears only when the current query has entries. Use the remove button beside an individual entry to remove only that one, or **Clear this list** to empty the current query's list. The gear menu in the panel offers **Clear all saved shortlists**, which erases the list for every query stored after confirmation. Lists for old queries stay in the browser unless you use that option, so you can clear them from time to time or if you no longer need them.
 
 ## Settings
 

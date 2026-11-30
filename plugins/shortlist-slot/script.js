@@ -374,7 +374,7 @@ const renderPanel = (force = false) => {
       `<div class="sidebar-accordion-body degoog-accordion-body">` +
       `<div class="shortlist-list"></div>` +
       `<div class="shortlist-footer">` +
-      `<button type="button" class="shortlist-clear">Clear all</button>` +
+      `<button type="button" class="shortlist-clear">Clear this list</button>` +
       `<button type="button" class="shortlist-menu-toggle" aria-label="Shortlist options" title="Shortlist options"><i class="fa-solid fa-gear" aria-hidden="true"></i></button>` +
       `<div class="shortlist-menu degoog-dropdown degoog-dropdown--menu" role="menu" hidden>` +
       `<button type="button" class="degoog-menu-item shortlist-clear-saved" role="menuitem">Clear all saved shortlists</button>` +
