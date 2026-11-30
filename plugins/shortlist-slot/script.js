@@ -103,6 +103,19 @@ const normalizeQuery = value =>
     .replace(/\s+/g, ' ')
     .toLowerCase();
 
+const META_PARTS = [/^r\/[\w-]+$/i, /^u\/[\w-]+$/i, /^[\d.,]+\s*[KMB]?\s+members$/i, /^\d+\s+\w+\s+old$/i];
+
+const mainDescription = value => {
+  const text = String(value || '')
+    .replace(/\s+/g, ' ')
+    .trim();
+  if (!text) return '';
+  const parts = text.split(/\s*·\s*/).filter(Boolean);
+  let start = 0;
+  while (start < parts.length - 1 && META_PARTS.some(pattern => pattern.test(parts[start]))) start++;
+  return parts.slice(start).join(' · ');
+};
+
 const currentQuery = () => {
   const fromUrl = new URLSearchParams(location.search).get('q') || '';
   const fromInput = document.getElementById('results-search-input')?.value || '';
@@ -169,11 +182,15 @@ const extractEntry = row => {
   }
   const snippetNode = row.querySelector('.result-snippet');
   const thumbNode = row.querySelector('.result-thumbnail-img');
+  const snippet = snippetNode ? (snippetNode.textContent || '').trim() : '';
+  const snippetClone = snippetNode?.cloneNode(true);
+  if (snippetClone) snippetClone.querySelectorAll('.result-date, .degoog-result--date').forEach(node => node.remove());
   return {
     url: normalizeUrl(rawUrl),
     title: (link.textContent || '').trim() || rawUrl,
     host,
-    snippet: snippetNode ? (snippetNode.textContent || '').trim() : '',
+    snippet,
+    description: snippetClone ? mainDescription(snippetClone.textContent) : '',
     thumbnail: thumbNode ? thumbNode.getAttribute('src') || '' : '',
     markedAt: Date.now(),
   };
@@ -272,10 +289,10 @@ const renderEntry = entry => {
   const titleText = entry?.title || entry?.url || '';
   const titleTip = full ? ` title="${escapeHtml(titleText)}"` : '';
   const snippetText = entry?.snippet || '';
+  const tipText = entry?.description || mainDescription(snippetText);
+  const snippetTip = full && tipText ? ` title="${escapeHtml(tipText)}"` : '';
   const snippet =
-    full && snippetText
-      ? `<span class="shortlist-snippet" title="${escapeHtml(snippetText)}">${escapeHtml(snippetText)}</span>`
-      : '';
+    full && snippetText ? `<span class="shortlist-snippet"${snippetTip}>${escapeHtml(snippetText)}</span>` : '';
   return (
     `<div class="shortlist-item">` +
     `<a class="shortlist-link" href="${url}" target="${newTab ? '_blank' : '_self'}"${newTab ? ' rel="noopener"' : ''}>` +
