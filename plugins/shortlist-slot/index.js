@@ -84,8 +84,7 @@ export const slot = {
       key: 'clearAllSaved',
       label: 'Saved data',
       type: 'info',
-      description:
-        'Shortlists are kept by the browser. <button type="button" class="shortlist-clear-all" data-shortlist-clear-all="1">Clear all saved shortlists</button> erases the lists for every query, including queries you may no longer remember.',
+      description: `Shortlists are kept by the browser. <button type="button" class="shortlist-clear-all" data-shortlist-clear-all="1" onclick="if (window.confirm('Clear every saved Shortlist? This cannot be undone.')) { localStorage.removeItem('shortlist:v1'); this.textContent='Cleared'; setTimeout(() => { this.textContent='Clear all saved shortlists'; }, 2000); }">Clear all saved shortlists</button> erases the lists for every query, including queries you may no longer remember.`,
     },
   ],
 
