@@ -112,7 +112,7 @@ const mainDescription = value => {
   if (!text) return '';
   const parts = text.split(/\s*·\s*/).filter(Boolean);
   let start = 0;
-  while (start < parts.length - 1 && META_PARTS.some(pattern => pattern.test(parts[start]))) start++;
+  while (start < parts.length && META_PARTS.some(pattern => pattern.test(parts[start]))) start++;
   return parts.slice(start).join(' · ');
 };
 
@@ -288,9 +288,8 @@ const renderEntry = entry => {
       : '';
   const titleText = entry?.title || entry?.url || '';
   const titleTip = full ? ` title="${escapeHtml(titleText)}"` : '';
-  const snippetText = entry?.snippet || '';
-  const tipText = entry?.description || mainDescription(snippetText);
-  const snippetTip = full && tipText ? ` title="${escapeHtml(tipText)}"` : '';
+  const snippetText = entry?.description || mainDescription(entry?.snippet || '');
+  const snippetTip = full && snippetText ? ` title="${escapeHtml(snippetText)}"` : '';
   const snippet =
     full && snippetText ? `<span class="shortlist-snippet"${snippetTip}>${escapeHtml(snippetText)}</span>` : '';
   return (
