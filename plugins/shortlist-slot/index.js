@@ -42,23 +42,6 @@ export const routes = [
       );
     },
   },
-  {
-    method: 'get',
-    path: '/clear-all',
-    handler() {
-      const html =
-        '<!doctype html><html><head><meta charset="utf-8"><title>Clear Shortlist</title></head><body>' +
-        "<script>if (window.confirm('Clear every saved Shortlist? This cannot be undone.')) { localStorage.removeItem('shortlist:v1'); } window.location.replace('/settings/plugins');<\/script>" +
-        '</body></html>';
-      return new Response(html, {
-        headers: {
-          'Content-Type': 'text/html; charset=utf-8',
-          'Cache-Control': 'no-store',
-          'Content-Security-Policy': "default-src 'none'; script-src 'unsafe-inline'; base-uri 'none'",
-        },
-      });
-    },
-  },
 ];
 
 export const slot = {
@@ -96,13 +79,6 @@ export const slot = {
       default: 'true',
       description:
         "Save each query's visit-later list in this browser so it is still there after a restart. When off, the list lasts only until the page is closed.",
-    },
-    {
-      key: 'clearAllSaved',
-      label: 'Saved data',
-      type: 'info',
-      description:
-        'Shortlists are kept by the browser. <a class="shortlist-clear-all" data-shortlist-clear-all="1" target="_self" href="/api/plugin/shortlist-slot/clear-all">Clear all saved shortlists</a> erases the lists for every query, including queries you may no longer remember.',
     },
   ],
 

@@ -242,6 +242,45 @@ const clearAll = () => {
   renderPanel(true);
 };
 
+let clearSavedOverlay = null;
+
+const closeClearSavedModal = () => {
+  if (clearSavedOverlay) clearSavedOverlay.style.display = 'none';
+};
+
+const openClearSavedModal = () => {
+  if (!clearSavedOverlay) {
+    clearSavedOverlay = document.createElement('div');
+    clearSavedOverlay.className = 'ext-modal-overlay shortlist-confirm-overlay';
+    clearSavedOverlay.style.display = 'none';
+    clearSavedOverlay.innerHTML =
+      `<div class="ext-modal ext-modal--confirm shortlist-confirm-modal" role="dialog" aria-modal="true" aria-labelledby="shortlist-confirm-title">` +
+      `<div class="ext-modal-header"><h2 class="ext-modal-title" id="shortlist-confirm-title">Clear all saved shortlists?</h2>` +
+      `<button type="button" class="ext-modal-close degoog-icon-btn shortlist-confirm-close" aria-label="Close">&times;</button></div>` +
+      `<div class="ext-modal-body"><p>This erases every query's list. This cannot be undone.</p></div>` +
+      `<div class="ext-modal-footer">` +
+      `<button type="button" class="degoog-btn degoog-btn--secondary shortlist-confirm-cancel">Cancel</button>` +
+      `<button type="button" class="degoog-btn degoog-btn--primary shortlist-confirm-accept">Clear all saved</button>` +
+      `</div></div>`;
+    document.body.appendChild(clearSavedOverlay);
+    clearSavedOverlay.addEventListener('click', event => {
+      if (event.target === clearSavedOverlay) closeClearSavedModal();
+    });
+    clearSavedOverlay.querySelector('.shortlist-confirm-close').addEventListener('click', closeClearSavedModal);
+    clearSavedOverlay.querySelector('.shortlist-confirm-cancel').addEventListener('click', closeClearSavedModal);
+    clearSavedOverlay.querySelector('.shortlist-confirm-accept').addEventListener('click', () => {
+      try {
+        localStorage.removeItem(STORAGE_KEY);
+      } catch {}
+      memoryStore = {};
+      lastSignature = '';
+      closeClearSavedModal();
+      renderPanel(true);
+    });
+  }
+  clearSavedOverlay.style.display = 'flex';
+};
+
 const markVisited = href => {
   if (!settings.autoRemove || !href) return;
   const store = getStore();
@@ -334,7 +373,13 @@ const renderPanel = (force = false) => {
       `<div class="shortlist-panel-title results-slot-panel-title degoog-panel--slot-title">Shortlist</div>` +
       `<div class="sidebar-accordion-body degoog-accordion-body">` +
       `<div class="shortlist-list"></div>` +
-      `<div class="shortlist-footer"><button type="button" class="shortlist-clear">Clear all</button></div>` +
+      `<div class="shortlist-footer">` +
+      `<button type="button" class="shortlist-clear">Clear all</button>` +
+      `<button type="button" class="shortlist-menu-toggle" aria-label="Shortlist options" title="Shortlist options"><i class="fa-solid fa-gear" aria-hidden="true"></i></button>` +
+      `<div class="shortlist-menu degoog-dropdown degoog-dropdown--menu" role="menu" hidden>` +
+      `<button type="button" class="degoog-menu-item shortlist-clear-saved" role="menuitem">Clear all saved shortlists</button>` +
+      `</div>` +
+      `</div>` +
       `</div>`;
     const toggle = panel.querySelector('.sidebar-accordion-toggle');
     toggle.addEventListener('click', () => {
@@ -342,6 +387,16 @@ const renderPanel = (force = false) => {
       setTimeout(() => toggle.setAttribute('aria-expanded', String(panel.classList.contains('open'))), 0);
     });
     panel.querySelector('.shortlist-clear').addEventListener('click', clearAll);
+    const menu = panel.querySelector('.shortlist-menu');
+    panel.querySelector('.shortlist-menu-toggle').addEventListener('click', event => {
+      event.stopPropagation();
+      menu.hidden = !menu.hidden;
+    });
+    menu.querySelector('.shortlist-clear-saved').addEventListener('click', event => {
+      event.stopPropagation();
+      menu.hidden = true;
+      openClearSavedModal();
+    });
   }
   placePanel(host, panel);
 
@@ -484,6 +539,18 @@ const init = () => {
   watchNavigation();
   watchClicks();
   observeSidebar();
+  document.addEventListener('click', () => {
+    document.querySelectorAll('.shortlist-menu:not([hidden])').forEach(menu => {
+      menu.hidden = true;
+    });
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key !== 'Escape') return;
+    closeClearSavedModal();
+    document.querySelectorAll('.shortlist-menu:not([hidden])').forEach(menu => {
+      menu.hidden = true;
+    });
+  });
   observeList();
   renderPanel(true);
   lastQuery = currentQuery();
