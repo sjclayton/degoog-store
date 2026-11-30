@@ -269,13 +269,19 @@ const renderEntry = entry => {
     full && entry?.thumbnail
       ? `<span class="shortlist-thumb-wrap"><img class="shortlist-thumb" src="${escapeHtml(entry.thumbnail)}" alt="" loading="lazy"></span>`
       : '';
-  const snippet = full && entry?.snippet ? `<span class="shortlist-snippet">${escapeHtml(entry.snippet)}</span>` : '';
+  const titleText = entry?.title || entry?.url || '';
+  const titleTip = full ? ` title="${escapeHtml(titleText)}"` : '';
+  const snippetText = entry?.snippet || '';
+  const snippet =
+    full && snippetText
+      ? `<span class="shortlist-snippet" title="${escapeHtml(snippetText)}">${escapeHtml(snippetText)}</span>`
+      : '';
   return (
     `<div class="shortlist-item">` +
     `<a class="shortlist-link" href="${url}" target="${newTab ? '_blank' : '_self'}"${newTab ? ' rel="noopener"' : ''}>` +
     thumbnail +
     `<span class="shortlist-text">` +
-    `<span class="shortlist-title">${escapeHtml(entry?.title || entry?.url || '')}</span>` +
+    `<span class="shortlist-title"${titleTip}>${escapeHtml(titleText)}</span>` +
     (entry?.host ? `<span class="shortlist-host">${escapeHtml(entry.host)}</span>` : '') +
     snippet +
     `</span>` +

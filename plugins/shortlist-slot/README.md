@@ -16,7 +16,7 @@ The panel is a normal sidebar accordion: collapsed by default on narrow screens 
 
 ## Settings
 
-- **Display mode** — `Compact` shows each saved result's title and hostname. `Full` also shows the snippet and thumbnail. The default is `Compact`.
+- **Display mode** — `Compact` (default) shows each saved result's title and domain. `Full` also shows the snippet and thumbnail. In `Full` mode, hovering the title or snippet shows its complete text in a tooltip.
 - **Remove entries once visited** — on by default. Once the URL of a marked result is visited, the entry is taken off your visit-later list. This counts visits from anywhere, not just clicks in the shortlist: same-tab navigation, links opened from other results and new-tab links all count. Turn it off if you want results to stay on the list after you have opened them.
 - **Keep the list between sessions** — on by default. Lists are saved in this browser so they are still there after a restart. Turn it off to keep lists only until the page is closed.
 - **Position** — `above-sidebar` (default) puts the Shortlist panel above the other panels in the sidebar; `below-sidebar` puts it below them.

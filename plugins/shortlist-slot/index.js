@@ -61,7 +61,8 @@ export const slot = {
       options: ['compact', 'full'],
       optionLabels: ['Compact', 'Full'],
       default: 'compact',
-      description: "Compact shows each saved result's title and hostname. Full also shows the snippet and thumbnail.",
+      description:
+        "Compact shows each saved result's title and domain. Full also shows the description snippet and thumbnail (if available).",
     },
     {
       key: 'autoRemove',
