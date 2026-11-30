@@ -10,7 +10,7 @@ Each query has its own list, so you can mark results while searching, come back 
 - Keeps one list per query. Paging through a search uses the same list; a different query starts a new one.
 - Opens each saved link with the behaviour you configured in degoog: a new tab when **Open links in a new tab** is on, the same tab otherwise.
 - Takes an entry off the list once you have visited its URL, when **Remove entries once visited** is on.
-- Can stay pinned while the page scrolls, either with degoog's sidebar pin or with its own pin setting.
+- Follows degoog's configured behaviour for the results sidebar when the page scrolls.
 
 The panel is a normal sidebar accordion: collapsed by default on narrow screens and open on desktop. It appears only when the current query has entries. Use the cross beside an entry to remove that one, or **Clear all** to empty the current query's list.
 
@@ -19,8 +19,7 @@ The panel is a normal sidebar accordion: collapsed by default on narrow screens 
 - **Display mode** — `Compact` shows each saved result's title and hostname. `Full` also shows the snippet and thumbnail. The default is `Compact`.
 - **Remove entries once visited** — on by default. Once the URL of a marked result is visited, the entry is taken off your visit-later list. This counts visits from anywhere, not just clicks in the shortlist: same-tab navigation, links opened from other results and new-tab links all count. Turn it off if you want results to stay on the list after you have opened them.
 - **Keep the list between sessions** — on by default. Lists are saved in this browser so they are still there after a restart. Turn it off to keep lists only until the page is closed.
-- **Panel position** — `Top` (the default) puts the Shortlist panel above the engine stats and suggested searches. `Bottom` puts it below them.
-- **Pin this panel while scrolling** — off by default. Keeps only the Shortlist panel in view while the rest of the sidebar scrolls. If degoog's **Pin the results sidebar while scrolling** setting is on, the whole sidebar is already pinned and this setting does nothing extra.
+- **Position** — `above-sidebar` (default) puts the Shortlist panel above the other panels in the sidebar; `below-sidebar` puts it below them.
 - **Saved data** — the **Clear all saved shortlists** button erases every query's list, not just the current one. Lists for old queries stay in the browser until you open that query again or use this button, so clear them if you no longer need them and want to avoid old lists piling up.
 
 Changing the display mode takes effect the next time the panel is drawn.

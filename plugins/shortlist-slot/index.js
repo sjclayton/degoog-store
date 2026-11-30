@@ -1,12 +1,28 @@
+import { readFileSync } from 'fs';
+import { join } from 'path';
+
 const DEFAULTS = {
   display: 'compact',
   autoRemove: 'true',
   persistence: 'true',
-  pin: 'false',
-  panelPosition: 'top',
 };
 
 const _asBool = value => value === true || value === 'true' || value === 'on' || value === '1';
+
+const _slotPosition = () => {
+  try {
+    const file =
+      process.env.DEGOOG_PLUGIN_SETTINGS_FILE ||
+      join(process.env.DEGOOG_DATA_DIR || join(process.cwd(), 'data'), 'plugin-settings.json');
+    const store = JSON.parse(readFileSync(file, 'utf8'));
+    for (const [id, settings] of Object.entries(store)) {
+      if (typeof id !== 'string' || !id.toLowerCase().endsWith('shortlist-slot')) continue;
+      const value = settings?.slotPosition;
+      if (value === 'above-sidebar' || value === 'below-sidebar') return value;
+    }
+  } catch {}
+  return 'above-sidebar';
+};
 
 let currentSettings = { ...DEFAULTS };
 
@@ -20,8 +36,7 @@ export const routes = [
           display: currentSettings.display === 'full' ? 'full' : 'compact',
           autoRemove: _asBool(currentSettings.autoRemove),
           persistence: _asBool(currentSettings.persistence),
-          pin: _asBool(currentSettings.pin),
-          panelPosition: currentSettings.panelPosition === 'bottom' ? 'bottom' : 'top',
+          position: _slotPosition(),
         }),
         { headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' } },
       );
@@ -34,6 +49,7 @@ export const slot = {
   id: 'shortlist',
   name: 'Shortlist',
   position: 'above-sidebar',
+  slotPositions: ['above-sidebar', 'below-sidebar'],
   description:
     "Adds a hover button to mark results you want to visit later and keeps them in a per-query list in the sidebar. Entries open with degoog's configured link behaviour and can be removed automatically once visited.",
 
@@ -62,24 +78,6 @@ export const slot = {
       default: 'true',
       description:
         "Save each query's visit-later list in this browser so it is still there after a restart. When off, the list lasts only until the page is closed.",
-    },
-    {
-      key: 'pin',
-      label: 'Pin this panel while scrolling',
-      type: 'toggle',
-      default: 'false',
-      description:
-        'Keep the Shortlist panel in view while the rest of the sidebar scrolls. When degoog\'s "Pin the results sidebar while scrolling" setting is on, the whole sidebar is pinned already and this setting has no extra effect.',
-    },
-    {
-      key: 'panelPosition',
-      label: 'Panel position',
-      type: 'select',
-      options: ['top', 'bottom'],
-      optionLabels: ['Top', 'Bottom'],
-      default: 'top',
-      description:
-        'Top puts the Shortlist panel above the engine stats and suggested searches. Bottom puts it below them.',
     },
     {
       key: 'clearAllSaved',

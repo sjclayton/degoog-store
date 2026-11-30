@@ -47,13 +47,6 @@
   transform: none;
 }
 
-.shortlist-panel.shortlist-pin {
-  position: sticky;
-  top: 1rem;
-  z-index: 3;
-  align-self: flex-start;
-}
-
 @media (max-width: 767px) {
   .shortlist-panel-title {
     display: none;

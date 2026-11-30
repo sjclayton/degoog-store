@@ -5,8 +5,7 @@ const DEFAULTS = {
   display: 'compact',
   autoRemove: true,
   persistence: true,
-  pin: false,
-  panelPosition: 'top',
+  position: 'above-sidebar',
 };
 
 const ESCAPE_RE = /[&<>"']/g;
@@ -33,8 +32,7 @@ const readSettingsCache = () => {
         display: parsed.display === 'full' ? 'full' : 'compact',
         autoRemove: asBool(parsed.autoRemove ?? true),
         persistence: asBool(parsed.persistence ?? true),
-        pin: asBool(parsed.pin ?? false),
-        panelPosition: parsed.panelPosition === 'bottom' ? 'bottom' : 'top',
+        position: parsed.position === 'below-sidebar' ? 'below-sidebar' : 'above-sidebar',
       };
     }
   } catch {}
@@ -68,8 +66,7 @@ const loadSettings = async () => {
         display: data.display === 'full' ? 'full' : 'compact',
         autoRemove: asBool(data.autoRemove ?? true),
         persistence: asBool(data.persistence ?? true),
-        pin: asBool(data.pin ?? false),
-        panelPosition: data.panelPosition === 'bottom' ? 'bottom' : 'top',
+        position: data.position === 'below-sidebar' ? 'below-sidebar' : 'above-sidebar',
       };
       saveSettingsCache();
       renderPanel(true);
@@ -288,15 +285,8 @@ const renderEntry = entry => {
   );
 };
 
-const sidebarPinned = () => !!document.getElementById('sidebar-col')?.classList.contains('is-sticky');
-
-const updatePin = panel => {
-  if (!panel) return;
-  panel.classList.toggle('shortlist-pin', settings.pin && !sidebarPinned());
-};
-
 const placePanel = (host, panel) => {
-  const top = settings.panelPosition === 'top';
+  const top = settings.position === 'above-sidebar';
   panel.setAttribute('data-slot-order', top ? '-1' : '9999');
   const target = top ? host.firstElementChild : null;
   if (target !== panel) host.insertBefore(panel, target);
@@ -311,9 +301,7 @@ const renderPanel = (force = false) => {
   const signature = [
     query,
     settings.display,
-    settings.pin ? 'pin' : 'no-pin',
-    settings.panelPosition,
-    sidebarPinned() ? 'global-pin' : 'no-global-pin',
+    settings.position,
     useNewTab() ? 'new' : 'same',
     entries.map(entry => `${entry?.url || ''}:${entry?.visitedAt || ''}`).join('|'),
   ].join('~');
@@ -350,7 +338,6 @@ const renderPanel = (force = false) => {
     panel.querySelector('.shortlist-clear').addEventListener('click', clearAll);
   }
   placePanel(host, panel);
-  updatePin(panel);
 
   const listEl = panel.querySelector('.shortlist-list');
   listEl.innerHTML = entries.map(renderEntry).join('');
@@ -482,8 +469,6 @@ const tick = () => {
   }
   renderPanel();
   syncButtons();
-  const host = document.getElementById('results-sidebar');
-  updatePin(host?.querySelector(PANEL_SELECTOR));
 };
 
 const init = () => {
