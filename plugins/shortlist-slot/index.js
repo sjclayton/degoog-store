@@ -51,7 +51,7 @@ export const slot = {
   position: 'above-sidebar',
   slotPositions: ['above-sidebar', 'below-sidebar'],
   description:
-    "Adds a hover button to mark results you want to visit later and keeps them in a per-query list in the sidebar. Entries open with degoog's configured link behaviour and can be removed automatically once visited.",
+    "Adds a hover pin button to mark results you want to visit later and keeps them in a per-query list in the sidebar. Entries open with degoog's configured link opening behaviour and can be removed automatically once visited.",
 
   settingsSchema: [
     {
