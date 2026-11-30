@@ -6,11 +6,11 @@ A slot plugin that shows communities from Reddit results above the search result
 
 `Max communities count` sets the limit between 1 and 10. `Sort` picks the card order: `Members` (the default) sorts by member count, highest first, while `Relevance` keeps the order of the results, or Reddit's community search order in Direct mode.
 
-When the Reddit engine is installed, the plugin uses the counts that engine attaches to its community results. It can also work on its own: paste a signed-in Reddit cookie into the plugin's `Reddit cookies` setting and it reads the count, age, icon and description from `about.json` for any `reddit.com/r/<name>` link in the results, including links returned by other engines. Without a cookie, only results that already carry a count can produce cards.
+When my (sjclayton) Reddit engine is installed, the plugin uses the count data the engine attaches to its community results. It can also work on its own: paste a signed-in Reddit cookie into the plugin's `Reddit cookies` setting and it reads the count, age, icon and description from `about.json` for any `reddit.com/r/<subreddit>` link in the results, including links returned by other engines. Without a cookie, only results that already carry a count can produce cards.
 
 ## Source modes
 
-`Source` chooses where candidates come from. `Results` (the default) uses community links in the results. `Direct` ignores the results and passes the whole query to Reddit's community search, which matches community names and descriptions. The lookup includes NSFW communities so relevant matches are not hidden by Reddit; the plugin then applies the safe-search rules below. `Direct` needs a Reddit cookie to be set. The number of lookups is capped by `Max communities count`, so `Members` ranks the communities that come back first in Reddit's relevance search.
+`Source` chooses where candidates come from. `Results` (the default) uses community links in the results. `Direct` ignores the results and passes the whole query to Reddit's community search, which matches community names and descriptions. The lookup includes NSFW communities so relevant matches are not hidden by Reddit; the plugin then applies the safe-search rules below. `Direct` needs a Reddit cookie to be set. The number of lookups is capped by `Max communities count`, so `Sort: Members` ranks the communities that come back first in Reddit's relevance search.
 
 ## Safe Search
 
