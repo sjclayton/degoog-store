@@ -130,7 +130,6 @@ export const _renderCard = (term, defs, accordion = false) => {
     .map(def => {
       const up = _upVotes(def);
       const down = _downVotes(def);
-      const href = _attr(def?.permalink || _termUrl(term));
       const example = String(def?.example || '').trim();
       const author = _esc(String(def?.author || ''));
       const date = _dateOnly(def?.written_on);
@@ -141,7 +140,7 @@ export const _renderCard = (term, defs, accordion = false) => {
         `<span class="ud-votes" aria-label="Votes"><span class="ud-up">▲ ${up}</span><span class="ud-down">▼ ${down}</span></span>` +
         `</div>` +
         (example ? `<blockquote class="ud-example">${_renderRich(example)}</blockquote>` : '') +
-        `<div class="ud-meta">${author ? `<span class="ud-author">${author}</span>` : ''}${date ? `<time class="ud-date" datetime="${_attr(date)}">${_esc(date)}</time>` : ''}<a class="ud-permalink" href="${href}">definition</a></div>` +
+        `<div class="ud-meta">${author ? `<span class="ud-author">${author}</span>` : ''}${date ? `<time class="ud-date" datetime="${_attr(date)}">${_esc(date)}</time>` : ''}</div>` +
         `</article>`
       );
     })

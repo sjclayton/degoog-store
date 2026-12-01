@@ -25,8 +25,7 @@
 }
 
 .ud-heading-link:hover,
-.ud-term-link:hover,
-.ud-permalink:hover {
+.ud-term-link:hover {
   text-decoration: underline;
 }
 
@@ -114,12 +113,6 @@
 
 .ud-author::before {
   content: 'by ';
-}
-
-.ud-permalink {
-  margin-left: auto;
-  color: var(--text-secondary);
-  text-decoration: none;
 }
 
 .ud-scroll {
