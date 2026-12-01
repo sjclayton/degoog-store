@@ -1,0 +1,236 @@
+const UD_API_BASE = 'https://api.urbandictionary.com/v0/define';
+const UD_TERM_URL = 'https://www.urbandictionary.com/define.php?term=';
+const MAX_DEFINITIONS = 3;
+const SLOT_NAME = 'Urban Dictionary';
+const SLOT_ID = 'urban-dictionary-slot';
+
+const DEFAULTS = {
+  maxDefinitions: '3',
+  triggerMode: 'keyword',
+};
+
+const _esc = value => {
+  if (typeof value !== 'string') return '';
+  return value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+};
+
+const _attr = value => _esc(String(value ?? '')).replace(/'/g, '&#39;');
+
+const _termUrl = term => `${UD_TERM_URL}${encodeURIComponent(term)}`;
+
+const _clampCount = value => {
+  const parsed = Number.parseInt(String(value ?? DEFAULTS.maxDefinitions), 10);
+  if (!Number.isFinite(parsed)) return 1;
+  return Math.min(MAX_DEFINITIONS, Math.max(1, parsed));
+};
+
+const _renderRich = value => {
+  const source = String(value ?? '');
+  const linkRe = /\[([^\[\]]+)\]/g;
+  let result = '';
+  let last = 0;
+  let match;
+  while ((match = linkRe.exec(source))) {
+    result += _esc(source.slice(last, match.index));
+    const term = match[1].trim();
+    if (term) result += `<a class="ud-term-link" href="${_attr(_termUrl(term))}">${_esc(term)}</a>`;
+    last = match.index + match[0].length;
+  }
+  result += _esc(source.slice(last));
+  return result.replace(/\n/g, '<br>');
+};
+
+const _score = def => (Number(def?.thumbs_up) || 0) - (Number(def?.thumbs_down) || 0);
+
+const _sortDefinitions = defs =>
+  defs
+    .map((def, index) => ({ def, index }))
+    .sort(
+      (a, b) =>
+        _score(b.def) - _score(a.def) ||
+        (Number(b.def?.thumbs_up) || 0) - (Number(a.def?.thumbs_up) || 0) ||
+        a.index - b.index,
+    )
+    .map(entry => entry.def);
+
+const _fetchDefinitions = async (term, limit, fetchFn) => {
+  const url = `${UD_API_BASE}?term=${encodeURIComponent(term)}`;
+  const res = await fetchFn(url, { headers: { Accept: 'application/json' } });
+  if (!res.ok) return [];
+  const data = await res.json();
+  const list = Array.isArray(data?.list) ? data.list : [];
+  return _sortDefinitions(list).slice(0, _clampCount(limit));
+};
+
+const _renderCard = (term, defs) => {
+  const safeTerm = _esc(term);
+  const items = defs
+    .map(def => {
+      const up = Number(def?.thumbs_up) || 0;
+      const down = Number(def?.thumbs_down) || 0;
+      const score = up - down;
+      const word = _esc(String(def?.word || term));
+      const href = _attr(def?.permalink || _termUrl(String(def?.word || term)));
+      const example = String(def?.example || '').trim();
+      const author = _esc(String(def?.author || ''));
+      const date = _dateOnly(def?.written_on);
+      return (
+        `<article class="ud-card">` +
+        `<div class="ud-card-head">` +
+        `<a class="ud-term" href="${_attr(_termUrl(String(def?.word || term)))}">${word}</a>` +
+        `<span class="ud-votes" aria-label="Votes"><span class="ud-up">▲ ${up}</span><span class="ud-down">▼ ${down}</span><span class="ud-score">${score >= 0 ? '+' : ''}${score}</span></span>` +
+        `</div>` +
+        `<div class="ud-definition">${_renderRich(def?.definition || '')}</div>` +
+        (example ? `<blockquote class="ud-example">${_renderRich(example)}</blockquote>` : '') +
+        `<div class="ud-meta">${author ? `<span class="ud-author">${author}</span>` : ''}${date ? `<time class="ud-date" datetime="${_attr(date)}">${_esc(date)}</time>` : ''}<a class="ud-permalink" href="${href}">definition</a></div>` +
+        `</article>`
+      );
+    })
+    .join('');
+
+  return (
+    `<div class="ud-slot-wrap">` +
+    `<div class="ud-head"><a class="ud-heading-link" href="${_attr(_termUrl(term))}">${safeTerm}</a><span class="ud-source">Urban Dictionary</span></div>` +
+    `<div class="ud-list">${items}</div>` +
+    `</div>`
+  );
+};
+
+const _stripTrigger = value => {
+  let text = String(value ?? '').trim();
+  text = text
+    .replace(/^!ud[:\s]+/i, '')
+    .replace(/\s+!ud$/i, '')
+    .trim();
+  text = text.replace(/\s+mean(s)?$/i, '').trim();
+  return text;
+};
+
+const _extractTerm = query => {
+  const text = _stripTrigger(query);
+  if (!text) return '';
+  const patterns = [
+    /^define(?:\s+meaning)?(?:\s+of)?[:\s]+(.+)$/i,
+    /^definition\s+of[:\s]+(.+)$/i,
+    /^meaning\s+of[:\s]+(.+)$/i,
+    /^what(?:'s|\s+is)(?:\s+the\s+meaning\s+of)?[:\s]+(.+)$/i,
+    /^what\s+does\s+(.+?)\s+mean$/i,
+    /^what\s+are\s+(.+?)$/i,
+    /^what\s+is\s+the\s+meaning\s+of\s+(.+)$/i,
+  ];
+  for (const pattern of patterns) {
+    const match = text.match(pattern);
+    if (match?.[1]?.trim())
+      return match[1]
+        .trim()
+        .replace(/[?!.]+$/, '')
+        .trim();
+  }
+  return '';
+};
+
+const _dateOnly = value => {
+  if (!value) return '';
+  const date = new Date(value);
+  return Number.isNaN(date.getTime()) ? '' : date.toISOString().slice(0, 10);
+};
+
+const _isSingleWord = text => /^[A-Za-z0-9][A-Za-z0-9'-]*$/.test(text);
+
+let currentSettings = { ...DEFAULTS };
+let pluginFetch = null;
+
+export const routes = [
+  {
+    method: 'get',
+    path: '/defs',
+    async handler(req) {
+      const url = new URL(req.url);
+      const term = (url.searchParams.get('term') || '').trim();
+      const limit = _clampCount(url.searchParams.get('limit') ?? currentSettings.maxDefinitions);
+      if (!term) {
+        return new Response(JSON.stringify({ title: SLOT_NAME, html: '' }), {
+          headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' },
+        });
+      }
+      const defs = await _fetchDefinitions(term, limit, pluginFetch ?? fetch);
+      return new Response(
+        JSON.stringify({ title: `${SLOT_NAME}: ${term}`, html: defs.length ? _renderCard(term, defs) : '' }),
+        {
+          headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' },
+        },
+      );
+    },
+  },
+];
+
+export const slot = {
+  isClientExposed: false,
+  id: SLOT_ID,
+  name: SLOT_NAME,
+  position: 'above-results',
+  slotPositions: [
+    'above-results',
+    'below-results',
+    'full-width-above-results',
+    'above-sidebar',
+    'below-sidebar',
+    'knowledge-panel',
+    'at-a-glance',
+  ],
+  description: 'Shows top-voted Urban Dictionary definitions for slang, words and phrases, with linked related terms.',
+  waitForResults: false,
+
+  settingsSchema: [
+    {
+      key: 'maxDefinitions',
+      label: 'Maximum definitions',
+      type: 'text',
+      default: DEFAULTS.maxDefinitions,
+      placeholder: '3',
+      description: 'Number of top-voted Urban Dictionary definitions to show. Maximum 3.',
+    },
+    {
+      key: 'triggerModeInfo',
+      label: 'Trigger',
+      type: 'info',
+      description:
+        'Keyword (natural language) triggers on phrases like "define X", "meaning of X" and "what is X", etc. Always triggers on any plain single-word query.',
+    },
+    {
+      key: 'triggerMode',
+      label: 'Mode',
+      type: 'select',
+      options: ['keyword', 'always'],
+      optionLabels: ['Keyword', 'Always'],
+      default: DEFAULTS.triggerMode,
+    },
+  ],
+
+  init(context) {
+    pluginFetch = context?.fetch ?? null;
+  },
+
+  configure(settings) {
+    currentSettings = { ...DEFAULTS, ...(settings || {}) };
+  },
+
+  trigger(query) {
+    const text = String(query || '').trim();
+    if (!text) return false;
+    if (/^!ud\s+/i.test(text) || /\s+!ud$/i.test(text)) return true;
+    if (_extractTerm(text)) return true;
+    if (currentSettings.triggerMode === 'always' && _isSingleWord(text)) return true;
+    return false;
+  },
+
+  async execute(query, context) {
+    const term = _extractTerm(query) || _stripTrigger(query);
+    if (!term) return { title: SLOT_NAME, html: '' };
+    const fetchFn = context?.fetch ?? pluginFetch ?? fetch;
+    const defs = await _fetchDefinitions(term, _clampCount(currentSettings.maxDefinitions), fetchFn);
+    return { title: `${SLOT_NAME}: ${term}`, html: defs.length ? _renderCard(term, defs) : '' };
+  },
+};
+
+export default { slot, routes };
