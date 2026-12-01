@@ -93,7 +93,7 @@ export const slot = {
 export const command = {
   isClientExposed: false,
   name: SLOT_NAME,
-  description: 'Show top-rated Urban Dictionary definitions. Usage: !ud <query>',
+  description: 'Show top-rated Urban Dictionary definitions. Usage: `!ud <query>`',
   trigger: 'ud',
   settingsSchema: [],
 
