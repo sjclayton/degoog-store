@@ -11,8 +11,7 @@ const DEFAULTS = {
 let currentSettings = { ...DEFAULTS };
 let pluginFetch = null;
 
-const _isSidebarPosition = () =>
-  ['above-sidebar', 'below-sidebar', 'knowledge-panel'].includes(currentSettings.slotPosition);
+const _isSidebarPosition = () => ['above-sidebar', 'below-sidebar'].includes(currentSettings.slotPosition);
 
 export const routes = [
   {
@@ -39,15 +38,7 @@ export const slot = {
   id: SLOT_ID,
   name: SLOT_NAME,
   position: 'above-results',
-  slotPositions: [
-    'above-results',
-    'below-results',
-    'full-width-above-results',
-    'above-sidebar',
-    'below-sidebar',
-    'knowledge-panel',
-    'at-a-glance',
-  ],
+  slotPositions: ['above-results', 'below-results', 'above-sidebar', 'below-sidebar', 'at-a-glance'],
   description:
     'Shows top-voted Urban Dictionary definitions for slang, words and phrases, with linked related terms; supports !ud bang.',
   waitForResults: false,
