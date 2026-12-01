@@ -14,7 +14,7 @@ const _base = value => String(value || '').replace(/\/$/, '');
 const command = {
   isClientExposed: false,
   name: 'Urban Dictionary',
-  description: 'Show top-rated Urban Dictionary definitions. Requires the Urban Dictionary slot plugin.',
+  description: 'Show top-rated Urban Dictionary definitions. Usage: !ud <query>',
   trigger: 'ud',
   settingsSchema: [],
 

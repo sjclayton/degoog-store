@@ -14,17 +14,6 @@
   min-width: 0;
 }
 
-.ud-heading-link {
-  font-size: 1.125rem;
-  font-weight: 700;
-  color: var(--text-primary);
-  text-decoration: none;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.ud-heading-link:hover,
 .ud-term-link:hover,
 .ud-term:hover,
 .ud-permalink:hover {
@@ -32,12 +21,9 @@
 }
 
 .ud-source {
-  flex: 0 0 auto;
-  font-size: 0.75rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: var(--text-secondary);
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--text-primary);
 }
 
 .ud-list {
@@ -88,14 +74,6 @@
 
 .ud-down {
   color: var(--text-secondary);
-}
-
-.ud-score {
-  padding: 0.125rem 0.375rem;
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--accent, #4a9d6b) 14%, var(--bg-hover));
-  color: var(--text-primary);
-  font-weight: 600;
 }
 
 .ud-definition {

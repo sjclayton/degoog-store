@@ -40,17 +40,22 @@ const _renderRich = value => {
   return result.replace(/\n/g, '<br>');
 };
 
-const _score = def => (Number(def?.thumbs_up) || 0) - (Number(def?.thumbs_down) || 0);
+const _voteCount = value => {
+  const raw = value ?? 0;
+  if (typeof raw === 'number') return Number.isFinite(raw) ? raw : 0;
+  const parsed = Number(String(raw).replace(/,/g, '').trim());
+  return Number.isFinite(parsed) ? parsed : 0;
+};
+
+const _upVotes = def => _voteCount(def?.thumbs_up ?? def?.thumbsUp ?? def?.upvotes ?? def?.up ?? def?.votes?.up);
+const _downVotes = def =>
+  _voteCount(def?.thumbs_down ?? def?.thumbsDown ?? def?.downvotes ?? def?.down ?? def?.votes?.down);
+const _score = def => _upVotes(def) - _downVotes(def);
 
 const _sortDefinitions = defs =>
   defs
     .map((def, index) => ({ def, index }))
-    .sort(
-      (a, b) =>
-        _score(b.def) - _score(a.def) ||
-        (Number(b.def?.thumbs_up) || 0) - (Number(a.def?.thumbs_up) || 0) ||
-        a.index - b.index,
-    )
+    .sort((a, b) => _score(b.def) - _score(a.def) || _upVotes(b.def) - _upVotes(a.def) || a.index - b.index)
     .map(entry => entry.def);
 
 const _fetchDefinitions = async (term, limit, fetchFn) => {
@@ -63,12 +68,10 @@ const _fetchDefinitions = async (term, limit, fetchFn) => {
 };
 
 const _renderCard = (term, defs) => {
-  const safeTerm = _esc(term);
   const items = defs
     .map(def => {
-      const up = Number(def?.thumbs_up) || 0;
-      const down = Number(def?.thumbs_down) || 0;
-      const score = up - down;
+      const up = _upVotes(def);
+      const down = _downVotes(def);
       const word = _esc(String(def?.word || term));
       const href = _attr(def?.permalink || _termUrl(String(def?.word || term)));
       const example = String(def?.example || '').trim();
@@ -78,7 +81,7 @@ const _renderCard = (term, defs) => {
         `<article class="ud-card">` +
         `<div class="ud-card-head">` +
         `<a class="ud-term" href="${_attr(_termUrl(String(def?.word || term)))}">${word}</a>` +
-        `<span class="ud-votes" aria-label="Votes"><span class="ud-up">▲ ${up}</span><span class="ud-down">▼ ${down}</span><span class="ud-score">${score >= 0 ? '+' : ''}${score}</span></span>` +
+        `<span class="ud-votes" aria-label="Votes"><span class="ud-up">▲ ${up}</span><span class="ud-down">▼ ${down}</span></span>` +
         `</div>` +
         `<div class="ud-definition">${_renderRich(def?.definition || '')}</div>` +
         (example ? `<blockquote class="ud-example">${_renderRich(example)}</blockquote>` : '') +
@@ -90,7 +93,7 @@ const _renderCard = (term, defs) => {
 
   return (
     `<div class="ud-slot-wrap">` +
-    `<div class="ud-head"><a class="ud-heading-link" href="${_attr(_termUrl(term))}">${safeTerm}</a><span class="ud-source">Urban Dictionary</span></div>` +
+    `<div class="ud-head"><span class="ud-source">Urban Dictionary</span></div>` +
     `<div class="ud-list">${items}</div>` +
     `</div>`
   );
@@ -154,12 +157,9 @@ export const routes = [
         });
       }
       const defs = await _fetchDefinitions(term, limit, pluginFetch ?? fetch);
-      return new Response(
-        JSON.stringify({ title: `${SLOT_NAME}: ${term}`, html: defs.length ? _renderCard(term, defs) : '' }),
-        {
-          headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' },
-        },
-      );
+      return new Response(JSON.stringify({ title: SLOT_NAME, html: defs.length ? _renderCard(term, defs) : '' }), {
+        headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' },
+      });
     },
   },
 ];
@@ -229,7 +229,7 @@ export const slot = {
     if (!term) return { title: SLOT_NAME, html: '' };
     const fetchFn = context?.fetch ?? pluginFetch ?? fetch;
     const defs = await _fetchDefinitions(term, _clampCount(currentSettings.maxDefinitions), fetchFn);
-    return { title: `${SLOT_NAME}: ${term}`, html: defs.length ? _renderCard(term, defs) : '' };
+    return { title: SLOT_NAME, html: defs.length ? _renderCard(term, defs) : '' };
   },
 };
 
