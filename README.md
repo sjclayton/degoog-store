@@ -1,10 +1,5 @@
 # sjclayton's degoog extensions
 
-The Yandex engines exist because Yandex answers searches that other engines refuse.
-Google, Bing, DuckDuckGo and Brave drop many NSFW or niche queries and return an empty page.
-Yandex returns images, videos or pages for the same words. Treat these engines as a second opinion,
-not a replacement for your main engines.
-
 ## What's in the repo
 
 | Extension                                                     | Kind   | Version | Search type | What it does                                                   |
@@ -20,6 +15,11 @@ not a replacement for your main engines.
 | [Yandex Visual Search](engines/yandex-visual/README.md)       | Engine | 1.2.6   | images      | Reverse image search for matching pages and images.            |
 
 Each extension has its own README with its settings, transport, cookies, privacy notes and troubleshooting.
+
+The Yandex engines exist because Yandex answers searches that other engines refuse.
+Google, Bing, DuckDuckGo and Brave drop many NSFW or niche queries and return an empty page.
+Yandex returns images, videos or pages for the same words. Treat these engines as a second opinion,
+not a replacement for your main engines.
 
 ## Install
 
