@@ -38,7 +38,7 @@
 }
 
 .ud-card {
-  padding: 1rem;
+  padding: 0.75rem;
   background: var(--bg-hover);
   border-radius: 12px;
   min-width: 0;
@@ -125,7 +125,17 @@
 .ud-scroll {
   max-height: 28rem;
   overflow-y: auto;
-  padding-right: 0.25rem;
+  padding-right: 0;
+}
+
+.ud-slot-wrap.sidebar-accordion .sidebar-accordion-body {
+  padding-left: 0.5rem;
+  padding-right: 0.5rem;
+  padding-top: 0.5rem;
+}
+
+.ud-slot-wrap.sidebar-accordion .ud-head {
+  margin-bottom: 0.5rem;
 }
 
 @media (max-width: 767px) {
