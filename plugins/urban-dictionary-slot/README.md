@@ -15,7 +15,7 @@ Shows top-voted Urban Dictionary definitions for slang, words and phrases in a s
 - `Keyword` triggers on phrases like `define X`, `meaning of X`, `definition of X`, `what is X`, `what's X`, `what does X mean` and `what is the meaning of X`.
 - `Always` triggers on any plain single-word query.
 
-Use `!ud X` with the accompanying Urban Dictionary `!ud` bang plugin to trigger this plugin directly.
+Use `!ud <query>` to search only Urban Dictionary.
 
 ## Settings
 
@@ -25,4 +25,4 @@ Use `!ud X` with the accompanying Urban Dictionary `!ud` bang plugin to trigger 
 
 ## Install
 
-Add this repository in degoog's store settings. Install `Urban Dictionary`, enable and configure it under Settings > Plugins. For the `!ud` bang, also install `Urban Dictionary !ud`.
+Add this repository in degoog's store settings. Install `Urban Dictionary`, enable and configure it under Settings > Plugins.

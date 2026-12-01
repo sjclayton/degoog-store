@@ -22,19 +22,9 @@
     {
       "path": "plugins/urban-dictionary-slot",
       "name": "Urban Dictionary",
-      "description": "Shows top-voted Urban Dictionary definitions for slang, words and phrases, with linked related terms.",
-      "version": "1.0.6",
+      "description": "Shows top-voted Urban Dictionary definitions for slang, words and phrases, with linked related terms. Supports !ud bang.",
+      "version": "1.1.0",
       "type": "slot"
-    },
-    {
-      "path": "plugins/urban-dictionary-bang",
-      "name": "Urban Dictionary (!ud)",
-      "description": "Adds a !ud bang that shows top-voted Urban Dictionary definitions. Requires the Urban Dictionary slot plugin.",
-      "version": "1.0.1",
-      "type": "command",
-      "dependencies": [
-        "https://github.com/sjclayton/degoog-store.git/plugins/urban-dictionary-slot"
-      ]
     }
   ],
   "themes": [],
