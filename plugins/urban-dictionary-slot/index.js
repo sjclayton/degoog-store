@@ -59,16 +59,11 @@ export const slot = {
       description: 'Number of top-voted Urban Dictionary definitions to show. Maximum 3.',
     },
     {
-      key: 'triggerModeInfo',
-      label: 'Trigger',
-      type: 'info',
-      description:
-        'Keyword triggers on phrases like "define X", "meaning of X" and "what is X". Always also triggers on any plain single-word query.',
-    },
-    {
       key: 'triggerMode',
       label: 'Mode',
       type: 'select',
+      description:
+        'Keyword triggers on phrases like "define X", "meaning of X" and "what is X". Always also triggers on any plain single-word query.',
       options: ['keyword', 'always'],
       optionLabels: ['Keyword', 'Always'],
       default: DEFAULTS.triggerMode,
