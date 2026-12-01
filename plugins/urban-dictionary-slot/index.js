@@ -43,8 +43,17 @@ const _renderRich = value => {
 const _voteCount = value => {
   const raw = value ?? 0;
   if (typeof raw === 'number') return Number.isFinite(raw) ? raw : 0;
-  const parsed = Number(String(raw).replace(/,/g, '').trim());
-  return Number.isFinite(parsed) ? parsed : 0;
+  let text = String(raw).replace(/,/g, '').trim().toUpperCase();
+  let multiplier = 1;
+  if (text.endsWith('K')) {
+    multiplier = 1000;
+    text = text.slice(0, -1);
+  } else if (text.endsWith('M')) {
+    multiplier = 1000000;
+    text = text.slice(0, -1);
+  }
+  const parsed = Number(text);
+  return Number.isFinite(parsed) ? parsed * multiplier : 0;
 };
 
 const _upVotes = def => _voteCount(def?.thumbs_up ?? def?.thumbsUp ?? def?.upvotes ?? def?.up ?? def?.votes?.up);
@@ -59,27 +68,51 @@ const _sortDefinitions = defs =>
     .map(entry => entry.def);
 
 const _scrapeCount = (html, label) => {
-  const match = html.match(new RegExp(`${label} \\(([\\d,]+)\\)`, 'i'));
-  return match ? _voteCount(match[1]) : 0;
+  const match = html.match(new RegExp(`${label}[^\\d]{0,40}([\\d,]+(?:\\.\\d+)?\\s*[kKmM]?)`, 'i'));
+  return match ? _voteCount(match[1].replace(/\\s+/g, '')) : 0;
 };
 
-const _enrichVotes = async (defs, fetchFn) => {
-  await Promise.all(
-    defs.map(async def => {
-      if (_upVotes(def) !== 0 || _downVotes(def) !== 0 || !def?.permalink) return;
-      try {
-        const res = await fetchFn(def.permalink, { headers: { Accept: 'text/html' } });
-        if (!res.ok) return;
-        const html = await res.text();
-        const up = _scrapeCount(html, 'Upvote');
-        const down = _scrapeCount(html, 'Downvote');
-        if (up !== 0 || down !== 0) {
-          def.thumbs_up = up;
-          def.thumbs_down = down;
-        }
-      } catch {}
-    }),
-  );
+const _enrichVotes = async (defs, fetchFn, term) => {
+  const ids = defs.map(def => String(def?.defid || '').trim()).filter(Boolean);
+  if (ids.length === 0) return defs;
+  try {
+    const res = await fetchFn(`https://www.urbandictionary.com/ui/votes?defids=${ids.join(',')}`, {
+      headers: {
+        Accept: 'text/html',
+        Referer: `https://www.urbandictionary.com/define.php?term=${encodeURIComponent(term)}`,
+        'X-Requested-With': 'XMLHttpRequest',
+        'Sec-Fetch-Site': 'same-origin',
+        'Sec-Fetch-Mode': 'cors',
+        'Sec-Fetch-Dest': 'empty',
+        Origin: 'https://www.urbandictionary.com',
+        'X-Up-Target': ids.map(id => `#vote-buttons-${id}`).join(', '),
+        'X-Up-Version': '3.14.2',
+        'X-Up-Mode': 'root',
+        'X-Up-Origin-Mode': 'root',
+        'X-Up-Context': '{}',
+        'X-Up-Fail-Context': '{}',
+        'X-Up-Fail-Mode': 'root',
+      },
+    });
+    if (!res.ok) return defs;
+    const html = await res.text();
+    for (const def of defs) {
+      const id = String(def?.defid || '').trim();
+      if (!id) continue;
+      const marker = `id="vote-buttons-${id}"`;
+      const start = html.indexOf(marker);
+      if (start === -1) continue;
+      const rest = html.slice(start + marker.length);
+      const next = rest.indexOf('id="vote-buttons-');
+      const block = next === -1 ? rest : rest.slice(0, next);
+      const up = _scrapeCount(block, 'Upvote');
+      const down = _scrapeCount(block, 'Downvote');
+      if (up !== 0 || down !== 0) {
+        def.thumbs_up = up;
+        def.thumbs_down = down;
+      }
+    }
+  } catch {}
   return defs;
 };
 
@@ -89,7 +122,7 @@ const _fetchDefinitions = async (term, limit, fetchFn) => {
   if (!res.ok) return [];
   const data = await res.json();
   const list = Array.isArray(data?.list) ? data.list : [];
-  const enriched = await _enrichVotes(list, fetchFn);
+  const enriched = await _enrichVotes(list, fetchFn, term);
   return _sortDefinitions(enriched).slice(0, _clampCount(limit));
 };
 
