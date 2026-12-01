@@ -11,6 +11,9 @@ const DEFAULTS = {
 let currentSettings = { ...DEFAULTS };
 let pluginFetch = null;
 
+const _isSidebarPosition = () =>
+  ['above-sidebar', 'below-sidebar', 'knowledge-panel'].includes(currentSettings.slotPosition);
+
 export const routes = [
   {
     method: 'get',
@@ -92,7 +95,7 @@ export const slot = {
     if (!term) return { title: SLOT_NAME, html: '' };
     const fetchFn = context?.fetch ?? pluginFetch ?? fetch;
     const defs = await _fetchDefinitions(term, _clampCount(currentSettings.maxDefinitions), fetchFn);
-    return { title: SLOT_NAME, html: defs.length ? _renderCard(term, defs) : '' };
+    return { title: SLOT_NAME, html: defs.length ? _renderCard(term, defs, _isSidebarPosition()) : '' };
   },
 };
 

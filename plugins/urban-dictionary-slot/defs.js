@@ -125,7 +125,7 @@ export const _fetchDefinitions = async (term, limit, fetchFn) => {
   return _sortDefinitions(enriched).slice(0, _clampCount(limit));
 };
 
-export const _renderCard = (term, defs) => {
+export const _renderCard = (term, defs, accordion = false) => {
   const items = defs
     .map(def => {
       const up = _upVotes(def);
@@ -146,7 +146,16 @@ export const _renderCard = (term, defs) => {
       );
     })
     .join('');
-  return `<div class="ud-slot-wrap"><div class="ud-head"><a class="ud-heading-link" href="${_attr(_termUrl(term))}">${_esc(term)}</a></div><div class="ud-list">${items}</div></div>`;
+  if (!accordion) {
+    return `<div class="ud-slot-wrap"><div class="ud-head"><a class="ud-heading-link" href="${_attr(_termUrl(term))}">${_esc(term)}</a></div><div class="ud-list">${items}</div></div>`;
+  }
+  return (
+    `<div class="ud-slot-wrap sidebar-panel sidebar-accordion degoog-panel degoog-panel--accordion degoog-panel--stack-item">` +
+    `<button type="button" class="sidebar-accordion-toggle degoog-accordion-toggle degoog-accordion-toggle--sidebar" aria-expanded="true">` +
+    `<span>Urban Dictionary</span><i class="fa-solid fa-chevron-down accordion-chevron" aria-hidden="true"></i></button>` +
+    `<div class="sidebar-accordion-body degoog-accordion-body"><div class="ud-list ud-scroll">${items}</div></div>` +
+    `</div>`
+  );
 };
 
 export const _stripTrigger = value => {

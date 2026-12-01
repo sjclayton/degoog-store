@@ -121,3 +121,15 @@
   color: var(--text-secondary);
   text-decoration: none;
 }
+
+.ud-scroll {
+  max-height: 28rem;
+  overflow-y: auto;
+  padding-right: 0.25rem;
+}
+
+@media (max-width: 767px) {
+  .ud-scroll {
+    max-height: 24rem;
+  }
+}
