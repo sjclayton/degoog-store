@@ -57,7 +57,7 @@ export const slot = {
       label: 'Mode',
       type: 'select',
       description:
-        'Keyword triggers on phrases like "define X", "meaning of X" and "what is X". Always also triggers on any plain single-word query.',
+        'Keyword triggers on phrases like "define X", "meaning of X" and "what is X". Always triggers on any plain single-word query.',
       options: ['keyword', 'always'],
       optionLabels: ['Keyword', 'Always'],
       default: DEFAULTS.triggerMode,
