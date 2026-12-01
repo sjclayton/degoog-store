@@ -8,7 +8,6 @@ Shows top-voted Urban Dictionary definitions for slang, words and phrases in a s
 - Each definition shows vote counts, example, author, date and a link to the full definition.
 - Linked terms inside definitions open on Urban Dictionary directly.
 - Card links follow degoog's configured link opening behaviour.
-- Panel position is configurable; all degoog slot positions are supported.
 
 ## Trigger
 
