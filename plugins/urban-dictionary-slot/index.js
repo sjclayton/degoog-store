@@ -58,13 +58,39 @@ const _sortDefinitions = defs =>
     .sort((a, b) => _score(b.def) - _score(a.def) || _upVotes(b.def) - _upVotes(a.def) || a.index - b.index)
     .map(entry => entry.def);
 
+const _scrapeCount = (html, label) => {
+  const match = html.match(new RegExp(`${label} \\(([\\d,]+)\\)`, 'i'));
+  return match ? _voteCount(match[1]) : 0;
+};
+
+const _enrichVotes = async (defs, fetchFn) => {
+  await Promise.all(
+    defs.map(async def => {
+      if (_upVotes(def) !== 0 || _downVotes(def) !== 0 || !def?.permalink) return;
+      try {
+        const res = await fetchFn(def.permalink, { headers: { Accept: 'text/html' } });
+        if (!res.ok) return;
+        const html = await res.text();
+        const up = _scrapeCount(html, 'Upvote');
+        const down = _scrapeCount(html, 'Downvote');
+        if (up !== 0 || down !== 0) {
+          def.thumbs_up = up;
+          def.thumbs_down = down;
+        }
+      } catch {}
+    }),
+  );
+  return defs;
+};
+
 const _fetchDefinitions = async (term, limit, fetchFn) => {
   const url = `${UD_API_BASE}?term=${encodeURIComponent(term)}`;
   const res = await fetchFn(url, { headers: { Accept: 'application/json' } });
   if (!res.ok) return [];
   const data = await res.json();
   const list = Array.isArray(data?.list) ? data.list : [];
-  return _sortDefinitions(list).slice(0, _clampCount(limit));
+  const enriched = await _enrichVotes(list, fetchFn);
+  return _sortDefinitions(enriched).slice(0, _clampCount(limit));
 };
 
 const _renderCard = (term, defs) => {
@@ -72,15 +98,13 @@ const _renderCard = (term, defs) => {
     .map(def => {
       const up = _upVotes(def);
       const down = _downVotes(def);
-      const word = _esc(String(def?.word || term));
-      const href = _attr(def?.permalink || _termUrl(String(def?.word || term)));
+      const href = _attr(def?.permalink || _termUrl(term));
       const example = String(def?.example || '').trim();
       const author = _esc(String(def?.author || ''));
       const date = _dateOnly(def?.written_on);
       return (
         `<article class="ud-card">` +
         `<div class="ud-card-head">` +
-        `<a class="ud-term" href="${_attr(_termUrl(String(def?.word || term)))}">${word}</a>` +
         `<span class="ud-votes" aria-label="Votes"><span class="ud-up">▲ ${up}</span><span class="ud-down">▼ ${down}</span></span>` +
         `</div>` +
         `<div class="ud-definition">${_renderRich(def?.definition || '')}</div>` +
@@ -93,7 +117,7 @@ const _renderCard = (term, defs) => {
 
   return (
     `<div class="ud-slot-wrap">` +
-    `<div class="ud-head"><span class="ud-source">Urban Dictionary</span></div>` +
+    `<div class="ud-head"><a class="ud-heading-link" href="${_attr(_termUrl(term))}">${_esc(term)}</a></div>` +
     `<div class="ud-list">${items}</div>` +
     `</div>`
   );
