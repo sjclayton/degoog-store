@@ -1,4 +1,5 @@
 const UD_LINK_SELECTOR = '.ud-slot-wrap a[href]';
+const UD_ACCORDION_SELECTOR = '.ud-slot-wrap.sidebar-accordion';
 
 let cachedNewTab = false;
 
@@ -37,6 +38,26 @@ const loadNewTabPref = () => {
   } catch {}
 };
 
+const wireUdAccordions = () => {
+  document.querySelectorAll(`${UD_ACCORDION_SELECTOR} .sidebar-accordion-toggle`).forEach(toggle => {
+    const panel = toggle.closest(UD_ACCORDION_SELECTOR);
+    if (!panel || toggle.dataset.sidebarToggleWired === 'true') return;
+    toggle.dataset.sidebarToggleWired = 'true';
+    const sync = () => toggle.setAttribute('aria-expanded', String(panel.classList.contains('open')));
+    toggle.addEventListener('click', () => {
+      panel.classList.toggle('open');
+      sync();
+    });
+    if (window.innerWidth >= 768) panel.classList.add('open');
+    else panel.classList.remove('open');
+    sync();
+  });
+};
+
 loadNewTabPref();
 applyLinkTargets();
-setInterval(applyLinkTargets, 700);
+wireUdAccordions();
+setInterval(() => {
+  applyLinkTargets();
+  wireUdAccordions();
+}, 700);
