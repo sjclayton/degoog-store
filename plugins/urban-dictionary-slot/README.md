@@ -5,7 +5,7 @@ Shows top-voted Urban Dictionary definitions for slang, words and phrases in a s
 ## What it shows
 
 - Up to the top 5 definitions ordered by Urban Dictionary's voting system (by up/down-vote ratio).
-- Each definition shows vote counts, example, its author and date created.
+- Each definition shows vote counts, example uses, its author and date created.
 - Linked terms inside definitions open on Urban Dictionary directly.
 - Card links follow degoog's configured link opening behaviour.
 
