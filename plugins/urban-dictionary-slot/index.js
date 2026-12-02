@@ -48,7 +48,7 @@ export const slot = {
       key: 'maxDefinitions',
       label: 'Maximum definitions',
       type: 'select',
-      description: 'Number of Urban Dictionary definitions to show. Maximum 5.',
+      description: 'Limit of definitions to show. Maximum 5.',
       options: ['1', '2', '3', '4', '5'],
       default: DEFAULTS.maxDefinitions,
     },

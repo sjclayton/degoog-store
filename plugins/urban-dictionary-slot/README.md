@@ -18,7 +18,7 @@ Use `!ud <query>` to search only Urban Dictionary.
 
 ## Settings
 
-- `Maximum definitions` - number of top-voted definitions to show (default 3).
+- `Maximum definitions` - limit of definitions to show (default 3).
 - `Trigger` - `Keyword` or `Always` (see Trigger for behaviours).
 - `Position` - where degoog renders the panel.
 
