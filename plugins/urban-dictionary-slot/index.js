@@ -47,10 +47,10 @@ export const slot = {
     {
       key: 'maxDefinitions',
       label: 'Maximum definitions',
-      type: 'text',
+      type: 'select',
+      description: 'Number of Urban Dictionary definitions to show. Maximum 5.',
+      options: ['1', '2', '3', '4', '5'],
       default: DEFAULTS.maxDefinitions,
-      placeholder: '3',
-      description: 'Number of top-voted Urban Dictionary definitions to show. Maximum 3.',
     },
     {
       key: 'triggerMode',
@@ -93,7 +93,7 @@ export const slot = {
 export const command = {
   isClientExposed: false,
   name: SLOT_NAME,
-  description: 'Show top-rated Urban Dictionary definitions. Usage: `!ud <query>`',
+  description: 'Show top-voted Urban Dictionary definitions. Usage: `!ud <query>`',
   trigger: 'ud',
   settingsSchema: [],
 

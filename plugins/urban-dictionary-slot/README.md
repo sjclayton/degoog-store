@@ -4,8 +4,8 @@ Shows top-voted Urban Dictionary definitions for slang, words and phrases in a s
 
 ## What it shows
 
-- Up to the top three definitions ordered by Urban Dictionary's voting system (by up/down-vote ratio).
-- Each definition shows vote counts, example, the author and date created.
+- Up to the top 5 definitions ordered by Urban Dictionary's voting system (by up/down-vote ratio).
+- Each definition shows vote counts, example, its author and date created.
 - Linked terms inside definitions open on Urban Dictionary directly.
 - Card links follow degoog's configured link opening behaviour.
 
@@ -18,8 +18,8 @@ Use `!ud <query>` to search only Urban Dictionary.
 
 ## Settings
 
-- `Maximum definitions` - number of top-voted definitions to show. Maximum 3. Default 3.
-- `Trigger` - `Keyword` or `Always`.
+- `Maximum definitions` - number of top-voted definitions to show (default 3).
+- `Trigger` - `Keyword` or `Always` (see Trigger for behaviours).
 - `Position` - where degoog renders the panel.
 
 ## Install

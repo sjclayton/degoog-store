@@ -17,15 +17,18 @@
 .ud-heading-link {
   font-size: 1.125rem;
   font-weight: 700;
-  color: var(--text-primary);
   text-decoration: none;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-.ud-heading-link:hover,
-.ud-term-link:hover {
+.ud-slot-wrap a[href] {
+  color: var(--text-link);
+  text-decoration: none;
+}
+
+.ud-slot-wrap a[href]:hover {
   text-decoration: underline;
 }
 
@@ -94,11 +97,6 @@
   line-height: 1.45;
   color: var(--text-secondary);
   overflow-wrap: anywhere;
-}
-
-.ud-term-link {
-  color: var(--accent, #4a9d6b);
-  text-decoration: none;
 }
 
 .ud-meta {
