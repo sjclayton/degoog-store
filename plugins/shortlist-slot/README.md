@@ -1,18 +1,18 @@
 # Shortlist
 
-Shortlist is a "visit later" list for degoog search results. Hover a result and a pin button shows up beside the results URL; once a result is on the list the icon stays highlighted, clicking it again unpins the result. The link is kept in a panel in the results sidebar until you open it, remove it, or clear the list.
+Shortlist is a "visit later" list for degoog search results. Hover a result and a pin button shows up beside the results URL; once a result is on the list the icon stays highlighted, clicking it again unpins the result. The link is kept in a panel in the sidebar until you open it, remove it, or clear the list.
 
 Each query has its own list, so you can mark results while searching, come back to the same query later, and pick up where you left off.
 
 ## What it does
 
 - Mark results you want to come back to without leaving the search page.
-- Keeps one list per query. Paging through a search uses the same list; a different query starts a new one.
+- Keeps one list per query. Streaming results / paging through a search uses the same list; a different query starts a new one.
 - Opens each saved link with the behaviour you configured in degoog: a new tab when **Open links in a new tab** is on, the same tab otherwise.
 - Takes an entry off the list once you have visited its URL, when **Remove entries once visited** is on.
 - Follows degoog's configured behaviour for the results sidebar when the page scrolls.
 
-The panel is a normal sidebar accordion: collapsed by default on narrow screens and open on desktop. It appears only when the current query has entries. Use the remove button beside an individual entry to remove only that one, or **Clear this list** to empty the entire current query's list. The gear menu in the panel offers **Clear all saved shortlists**, which erases the list for every query stored after confirmation. Lists for old queries stay in the browser (localStorage) unless you use that option, so you can clear them from time to time or if you no longer need them.
+The panel is a normal sidebar accordion: collapsed by default on narrow screens and open on desktop. It appears only when the current query has entries. Use the remove button beside an individual entry to remove only that one, or **Clear this list** to empty the entire current query's list. The gear menu in the panel offers **Clear all saved shortlists**, which erases the list for every query stored after confirmation. Lists for old queries are stored indefinitely in the browsers `localStorage` unless you use this option, so you can clear them from time to time or if you no longer need them.
 
 ## Settings
 
