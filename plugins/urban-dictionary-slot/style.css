@@ -64,6 +64,10 @@
   overflow-wrap: anywhere;
 }
 
+.ud-vote-float {
+  display: contents;
+}
+
 .ud-votes {
   display: inline-flex;
   flex: 0 0 auto;
@@ -102,10 +106,18 @@
   display: block;
 }
 
-.ud-slot-wrap.sidebar-accordion .ud-votes {
+.ud-slot-wrap.sidebar-accordion .ud-vote-float {
+  display: flex;
   float: right;
-  margin: 0 0 0.375rem 0.375rem;
+  align-items: flex-start;
+  justify-content: flex-end;
+  height: 1.625rem;
+  margin-left: 0.375rem;
   shape-outside: inset(0 round 999px);
+}
+
+.ud-slot-wrap.sidebar-accordion .ud-votes {
+  margin: 0;
 }
 
 .ud-example {

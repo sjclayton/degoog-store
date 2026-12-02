@@ -136,7 +136,7 @@ export const _renderCard = (term, defs, accordion = false) => {
       return (
         `<article class="ud-card">` +
         `<div class="ud-def-row">` +
-        `<span class="ud-votes" aria-label="Votes"><span class="ud-up">▲ ${up}</span><span class="ud-down">▼ ${down}</span></span>` +
+        `<span class="ud-vote-float"><span class="ud-votes" aria-label="Votes"><span class="ud-up">▲ ${up}</span><span class="ud-down">▼ ${down}</span></span></span>` +
         `<div class="ud-definition">${_renderRich(def?.definition || '')}</div>` +
         `</div>` +
         (example ? `<blockquote class="ud-example">${_renderRich(example)}</blockquote>` : '') +
