@@ -56,6 +56,7 @@
 
 .ud-definition {
   flex: 1 1 auto;
+  order: 1;
   min-width: 0;
   font-size: 0.875rem;
   line-height: 1.55;
@@ -85,6 +86,25 @@
 
 .ud-down {
   color: var(--text-secondary);
+}
+
+.ud-slot-wrap.sidebar-accordion .ud-def-row {
+  display: block;
+}
+
+.ud-slot-wrap.sidebar-accordion .ud-def-row::after {
+  content: '';
+  display: block;
+  clear: both;
+}
+
+.ud-slot-wrap.sidebar-accordion .ud-definition {
+  display: block;
+}
+
+.ud-slot-wrap.sidebar-accordion .ud-votes {
+  float: right;
+  margin: 0.25rem 0.25rem 0.5rem 0.5rem;
 }
 
 .ud-example {
