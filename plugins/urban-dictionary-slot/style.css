@@ -56,16 +56,11 @@
 
 .ud-definition {
   flex: 1 1 auto;
-  order: 1;
   min-width: 0;
   font-size: 0.875rem;
   line-height: 1.55;
   color: var(--text-primary);
   overflow-wrap: anywhere;
-}
-
-.ud-vote-float {
-  display: contents;
 }
 
 .ud-votes {

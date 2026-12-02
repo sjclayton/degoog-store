@@ -133,12 +133,14 @@ export const _renderCard = (term, defs, accordion = false) => {
       const example = String(def?.example || '').trim();
       const author = _esc(String(def?.author || ''));
       const date = _dateOnly(def?.written_on);
+      const definition = `<div class="ud-definition">${_renderRich(def?.definition || '')}</div>`;
+      const votes = `<span class="ud-votes" aria-label="Votes"><span class="ud-up">▲ ${up}</span><span class="ud-down">▼ ${down}</span></span>`;
+      const row = accordion
+        ? `<div class="ud-def-row"><span class="ud-vote-float">${votes}</span>${definition}</div>`
+        : `<div class="ud-def-row">${definition}${votes}</div>`;
       return (
         `<article class="ud-card">` +
-        `<div class="ud-def-row">` +
-        `<span class="ud-vote-float"><span class="ud-votes" aria-label="Votes"><span class="ud-up">▲ ${up}</span><span class="ud-down">▼ ${down}</span></span></span>` +
-        `<div class="ud-definition">${_renderRich(def?.definition || '')}</div>` +
-        `</div>` +
+        row +
         (example ? `<blockquote class="ud-example">${_renderRich(example)}</blockquote>` : '') +
         `<div class="ud-meta">${author ? `<span class="ud-author">${author}</span>` : ''}${date ? `<time class="ud-date" datetime="${_attr(date)}">${_esc(date)}</time>` : ''}</div>` +
         `</article>`
