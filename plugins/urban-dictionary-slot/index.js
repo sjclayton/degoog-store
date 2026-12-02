@@ -1,4 +1,12 @@
-import { _clampCount, _extractTerm, _fetchDefinitions, _isSingleWord, _renderCard, _stripTrigger } from './defs.js';
+import {
+  _clampCount,
+  _esc,
+  _extractTerm,
+  _fetchDefinitions,
+  _isSingleWord,
+  _renderCard,
+  _stripTrigger,
+} from './defs.js';
 
 const SLOT_NAME = 'Urban Dictionary';
 const SLOT_ID = 'urban-dictionary-slot';
@@ -106,6 +114,11 @@ export const command = {
     if (!term) return { title: SLOT_NAME, html: `<div class="command-result"><p>Type a term after !ud.</p></div>` };
     const fetchFn = context?.fetch ?? pluginFetch ?? fetch;
     const defs = await _fetchDefinitions(term, _clampCount(currentSettings.maxDefinitions), fetchFn);
-    return { title: SLOT_NAME, html: defs.length ? _renderCard(term, defs) : '' };
+    if (!defs.length)
+      return {
+        title: SLOT_NAME,
+        html: `<div class="command-result"><p>No definitions found for "${_esc(term)}".</p></div>`,
+      };
+    return { title: SLOT_NAME, html: _renderCard(term, defs) };
   },
 };
