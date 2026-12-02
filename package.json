@@ -23,7 +23,7 @@
       "path": "plugins/urban-dictionary-slot",
       "name": "Urban Dictionary",
       "description": "Shows top-voted Urban Dictionary definitions for slang, words and phrases, with linked related terms. Supports !ud bang.",
-      "version": "1.2.10",
+      "version": "1.3.0",
       "type": "slot"
     }
   ],

@@ -16,6 +16,12 @@ export const _clampCount = value => {
   return Math.min(MAX_DEFINITIONS, Math.max(1, parsed));
 };
 
+const _normalizeTerm = value =>
+  String(value ?? '')
+    .trim()
+    .replace(/\s+/g, ' ')
+    .toLowerCase();
+
 const _renderRich = value => {
   const source = String(value ?? '');
   const linkRe = /\[([^\[\]]+)\]/g;
@@ -121,7 +127,9 @@ export const _fetchDefinitions = async (term, limit, fetchFn) => {
   if (!res.ok) return [];
   const data = await res.json();
   const list = Array.isArray(data?.list) ? data.list : [];
-  const enriched = await _enrichVotes(list, fetchFn, term);
+  const wanted = _normalizeTerm(term);
+  const exact = list.filter(def => _normalizeTerm(def?.word) === wanted);
+  const enriched = await _enrichVotes(exact, fetchFn, term);
   return _sortDefinitions(enriched).slice(0, _clampCount(limit));
 };
 
