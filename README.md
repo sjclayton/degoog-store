@@ -2,19 +2,19 @@
 
 ## What's in the repo
 
-| Extension                                                     | Kind   | Version | Search type | What it does                                                   |
-| ------------------------------------------------------------- | ------ | ------- | ----------- | -------------------------------------------------------------- |
-| [Mojeek](engines/mojeek/README.md)                            | Engine | 1.0.2   | web         | Mojeek web search with automatic ALTCHA solving.               |
-| [Reddit](engines/reddit/README.md)                            | Engine | 1.3.1   | web         | Reddit post and community search through old.reddit.com.       |
-| [Reddit Communities](plugins/reddit-community-slot/README.md) | Plugin | 1.2.5   | —           | Community cards above results, sorted by members or relevance. |
-| [Shortlist](plugins/shortlist-slot/README.md)                 | Plugin | 1.2.3   | —           | Per-query list of marked (visit later) results in the sidebar. |
-| [Urban Dictionary](plugins/urban-dictionary-slot/README.md)   | Plugin | 1.3.2   | —           | Top-voted Urban Dictionary definitions; supports !ud bang.     |
-| [Yandex](engines/yandex/README.md)                            | Engine | 1.5.5   | web         | Web search on yandex.com, including `site:` queries.           |
-| [Yandex Images](engines/yandex-images/README.md)              | Engine | 1.2.5   | images      | Image search with size, type and layout filters.               |
-| [Yandex Videos](engines/yandex-videos/README.md)              | Engine | 1.2.5   | videos      | Video search through Yandex's JSON endpoint.                   |
-| [Yandex Visual Search](engines/yandex-visual/README.md)       | Engine | 1.2.6   | images      | Reverse image search for matching pages and images.            |
+| Extension                                                     | Kind   | Type        | What it does                                                   |
+| ------------------------------------------------------------- | ------ | ----------- | -------------------------------------------------------------- |
+| [Mojeek](engines/mojeek/README.md)                            | Engine | web         | Mojeek web search with automatic ALTCHA solving.               |
+| [Reddit](engines/reddit/README.md)                            | Engine | web         | Reddit post and community search through old.reddit.com.       |
+| [Reddit Communities](plugins/reddit-community-slot/README.md) | Plugin | slot        | Community cards above results, sorted by members or relevance. |
+| [Shortlist](plugins/shortlist-slot/README.md)                 | Plugin | slot        | Per-query list of marked (visit later) results in the sidebar. |
+| [Urban Dictionary](plugins/urban-dictionary-slot/README.md)   | Plugin | slot + bang | Top-voted Urban Dictionary definitions; supports !ud bang.     |
+| [Yandex](engines/yandex/README.md)                            | Engine | web         | Web search on yandex.com, including `site:` queries.           |
+| [Yandex Images](engines/yandex-images/README.md)              | Engine | images      | Image search with size, type and layout filters.               |
+| [Yandex Videos](engines/yandex-videos/README.md)              | Engine | videos      | Video search through Yandex's JSON endpoint.                   |
+| [Yandex Visual Search](engines/yandex-visual/README.md)       | Engine | images      | Reverse image search for matching pages and images.            |
 
-Each extension has its own README with its settings, transport, cookies, privacy notes and troubleshooting.
+Each extension has its own README with its settings, notes on specific behaviours, notes on privacy and troubleshooting steps.
 
 The Yandex engines exist because Yandex answers searches that other engines refuse.
 Google, Bing, DuckDuckGo and Brave drop many NSFW or niche queries and return an empty page.
